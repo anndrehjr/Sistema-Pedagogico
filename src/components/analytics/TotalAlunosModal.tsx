@@ -20,15 +20,15 @@ export default function TotalAlunosModal({ executivo }: Props) {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
         <div style={statBox}>
           <p className="text-xs" style={{ color: "var(--text-secondary)" }}>Ativos</p>
-          <p className="mt-1 text-2xl font-black" style={{ color: "var(--status-success-bg)" }}>{totalAtivos}</p>
+          <p className="mt-1 text-2xl font-black" style={{ color: "var(--c-success)" }}>{totalAtivos}</p>
         </div>
         <div style={statBox}>
           <p className="text-xs" style={{ color: "var(--text-secondary)" }}>Transferidos</p>
           <p className="mt-1 text-2xl font-black" style={{ color: "var(--text-secondary)" }}>{totalTransferidos}</p>
         </div>
         <div style={{ ...statBox, background: "var(--bg-sidebar-active)" }}>
-          <p className="text-xs" style={{ color: "var(--brand-primary)" }}>Total matriculado</p>
-          <p className="mt-1 text-2xl font-black" style={{ color: "var(--brand-primary)" }}>{totalGeral}</p>
+          <p className="text-xs" style={{ color: "var(--text-link)" }}>Total matriculado</p>
+          <p className="mt-1 text-2xl font-black" style={{ color: "var(--text-link)" }}>{totalGeral}</p>
         </div>
       </div>
 

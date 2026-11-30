@@ -49,8 +49,8 @@ export default function ResumoPedagogico({
       valor: alunosAtencao,
       icon: <WarningIcon />,
       iconBg: alunosAtencao > 0 ? "var(--status-warning-tint)" : "var(--bg-app)",
-      iconColor: alunosAtencao > 0 ? "#E8860C" : "var(--text-secondary)",
-      valueColor: alunosAtencao > 0 ? "#E8860C" : "var(--text-primary)",
+      iconColor: alunosAtencao > 0 ? "var(--c-orange)" : "var(--text-secondary)",
+      valueColor: alunosAtencao > 0 ? "var(--c-orange)" : "var(--text-primary)",
     },
     {
       titulo: "Transferidos",

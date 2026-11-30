@@ -33,7 +33,7 @@ export default async function DashboardPage({ searchParams }: PageProps) {
         <div className="text-center">
           <h1
             className="text-2xl font-semibold"
-            style={{ color: "var(--status-danger-bg)" }}
+            style={{ color: "var(--c-danger)" }}
           >
             Escola não encontrada
           </h1>

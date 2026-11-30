@@ -38,10 +38,10 @@ type Props = {
 // Mesma escala de 4 níveis usada em TendenciaBimestres (corPorMedia), pra manter
 // a linguagem de cor consistente em todo o dashboard.
 const cores = {
-  critico: "#ef4444",
+  critico: "#dc2626",
   basico: "#eab308",
-  adequado: "#22c55e",
-  avancado: "#3b82f6",
+  adequado: "#15803d",
+  avancado: "#2563eb",
 };
 
 const cardStyle: React.CSSProperties = {
@@ -203,9 +203,11 @@ export default function GraficosVisaoGeral({
                 outerRadius={145}
                 innerRadius={70}
                 paddingAngle={3}
-                label={({ value, percent }) =>
-                  `${value} (${((percent ?? 0) * 100).toFixed(0)}%)`
-                }
+                label={({ x, y, textAnchor, value, percent }) => (
+                  <text x={x} y={y} textAnchor={textAnchor} dominantBaseline="central" fill={c.tick} fontSize={13} fontWeight={700}>
+                    {`${value} (${((percent ?? 0) * 100).toFixed(0)}%)`}
+                  </text>
+                )}
               >
                 {pizza.map((item) => (
                   <Cell key={item.name} fill={item.color} />
@@ -247,7 +249,7 @@ function Legenda({
           <span className="text-xs font-medium" style={{ color: "var(--text-primary)" }}>
             {item.name}
           </span>
-          <span className="text-xs font-semibold" style={{ color: item.color }}>
+          <span className="text-xs font-semibold" style={{ color: "var(--text-primary)" }}>
             {item.value}
           </span>
           <span className="text-xs" style={{ color: "var(--text-secondary)" }}>

@@ -39,10 +39,10 @@ export default function VariacaoAbaixoMediaCard({ disciplinas }: Props) {
         {totalReducao > 0 && (
           <div
             className="shrink-0 rounded-2xl border px-5 py-3 text-center"
-            style={{ borderColor: "#22c55e40", background: "#22c55e10" }}
+            style={{ borderColor: "color-mix(in srgb, var(--c-success) 12%, transparent)", background: "color-mix(in srgb, var(--c-success) 12%, transparent)" }}
           >
-            <p className="text-3xl font-black" style={{ color: "#22c55e" }}>{totalReducao}</p>
-            <p className="text-xs font-medium" style={{ color: "#22c55e" }}>ocorrencias a menos</p>
+            <p className="text-3xl font-black" style={{ color: "var(--c-success)" }}>{totalReducao}</p>
+            <p className="text-xs font-medium" style={{ color: "var(--c-success)" }}>ocorrencias a menos</p>
           </div>
         )}
       </div>
@@ -59,11 +59,11 @@ export default function VariacaoAbaixoMediaCard({ disciplinas }: Props) {
               <div className="flex items-center justify-between mb-3">
                 <p className="text-sm font-bold" style={{ color: "var(--text-primary)" }}>{d.disciplina.nome}</p>
                 {d.reducaoAbaixoMedia > 0 ? (
-                  <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: "#22c55e18", color: "#22c55e" }}>
+                  <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: "color-mix(in srgb, var(--c-success) 12%, transparent)", color: "var(--c-success)" }}>
                     {d.reducaoAbaixoMedia} ocorrencias a menos
                   </span>
                 ) : diff < 0 ? (
-                  <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: "#ef444418", color: "#ef4444" }}>
+                  <span className="rounded-full px-2 py-0.5 text-xs font-bold" style={{ background: "color-mix(in srgb, var(--c-danger) 12%, transparent)", color: "var(--c-danger)" }}>
                     {Math.abs(diff)} ocorrencias a mais
                   </span>
                 ) : (
@@ -73,12 +73,12 @@ export default function VariacaoAbaixoMediaCard({ disciplinas }: Props) {
               <div className="grid grid-cols-2 gap-3 text-center">
                 <div className="rounded-lg p-2" style={{ background: "var(--bg-card)" }}>
                   <p className="text-xs" style={{ color: "var(--text-secondary)" }}>1o Bim</p>
-                  <p className="text-lg font-black" style={{ color: d.abaixoB1 > 0 ? "#ef4444" : "#22c55e" }}>{d.abaixoB1}</p>
+                  <p className="text-lg font-black" style={{ color: d.abaixoB1 > 0 ? "var(--c-danger)" : "var(--c-success)" }}>{d.abaixoB1}</p>
                   <p className="text-xs" style={{ color: "var(--text-secondary)" }}>abaixo de 5,0</p>
                 </div>
                 <div className="rounded-lg p-2" style={{ background: "var(--bg-card)" }}>
                   <p className="text-xs" style={{ color: "var(--text-secondary)" }}>2o Bim</p>
-                  <p className="text-lg font-black" style={{ color: d.abaixoB2 > 0 ? "#ef4444" : "#22c55e" }}>{d.abaixoB2}</p>
+                  <p className="text-lg font-black" style={{ color: d.abaixoB2 > 0 ? "var(--c-danger)" : "var(--c-success)" }}>{d.abaixoB2}</p>
                   <p className="text-xs" style={{ color: "var(--text-secondary)" }}>abaixo de 5,0</p>
                 </div>
               </div>
@@ -90,7 +90,7 @@ export default function VariacaoAbaixoMediaCard({ disciplinas }: Props) {
       {percentual !== null && totalReducao > 0 && (
         <p
           className="mt-4 text-sm text-center font-medium pt-4"
-          style={{ color: "#22c55e", borderTop: "1px solid var(--border-subtle)" }}
+          style={{ color: "var(--c-success)", borderTop: "1px solid var(--border-subtle)" }}
         >
           Reducao agregada de {percentual}% nas ocorrencias abaixo de 5,0 entre os dois bimestres.
         </p>

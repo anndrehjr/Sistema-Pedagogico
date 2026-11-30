@@ -131,7 +131,7 @@ function RelatoriosConteudo() {
     <main className="min-h-screen p-6 md:p-8" style={{ background: "var(--bg-app)", color: "var(--text-primary)" }}>
       <div className="nao-imprimir flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <FileBarChart className="h-6 w-6" style={{ color: "var(--brand-primary)" }} />
+          <FileBarChart className="h-6 w-6" style={{ color: "var(--text-link)" }} />
           <div>
             <h1 className="text-2xl font-bold">Relatórios oficiais</h1>
             <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Filtros autorizados, CSV e impressão/PDF.</p>
@@ -139,7 +139,7 @@ function RelatoriosConteudo() {
         </div>
       </div>
 
-      {erro && <div className="nao-imprimir mt-4 p-3 text-sm" style={{ ...field, color: "var(--status-danger-bg)" }}>{erro}</div>}
+      {erro && <div className="nao-imprimir mt-4 p-3 text-sm" style={{ ...field, color: "var(--c-danger)" }}>{erro}</div>}
 
       <section className="nao-imprimir mt-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-6" style={card}>
         <StyledSelect value={escolaId} disabled={opcoes.escolas.length <= 1} onChange={(event) => {
@@ -209,7 +209,7 @@ function RelatoriosConteudo() {
           {tipo === "intervencao" && relatorio.intervencao ? (
             <>
               {modoIntervencao === "completo" && <div className="resumo-intervencao mb-4 grid gap-2 sm:grid-cols-3">
-                <div className="p-4" style={card}><p className="text-xs" style={{ color: "var(--text-secondary)" }}>Alunos que precisam de intervenção</p><p className="mt-1 text-3xl font-bold" style={{ color: "var(--status-danger-bg)" }}>{relatorio.intervencao.alunos.length}</p></div>
+                <div className="p-4" style={card}><p className="text-xs" style={{ color: "var(--text-secondary)" }}>Alunos que precisam de intervenção</p><p className="mt-1 text-3xl font-bold" style={{ color: "var(--c-danger)" }}>{relatorio.intervencao.alunos.length}</p></div>
                 <div className="p-4" style={card}><p className="text-xs" style={{ color: "var(--text-secondary)" }}>Critério por disciplina</p><p className="mt-1 text-xl font-bold">Média abaixo de {relatorio.intervencao.mediaLimite.toLocaleString("pt-BR")}</p></div>
                 <div className="p-4" style={card}><p className="text-xs" style={{ color: "var(--text-secondary)" }}>{disciplinaId ? "Matéria analisada" : "Quantidade mínima"}</p><p className="mt-1 text-xl font-bold">{disciplinaId ? String(relatorio.metadados.Disciplina) : `${relatorio.intervencao.minimoDisciplinas} matérias críticas`}</p></div>
               </div>}
@@ -218,16 +218,16 @@ function RelatoriosConteudo() {
                   <article key={aluno.alunoId} className={`bloco-intervencao overflow-hidden ${modoIntervencao === "compacto" ? "modo-compacto" : "modo-completo"}`} style={{ ...card, borderColor: "var(--status-danger-bg)" }}>
                     <header className={`flex flex-wrap items-center justify-between ${modoIntervencao === "compacto" ? "gap-2 px-3 py-2" : "gap-3 p-3"}`} style={{ background: "var(--status-danger-tint)" }}>
                       <div>
-                        {modoIntervencao === "completo" && <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--status-danger-bg)" }}>Aluno {indice + 1}</p>}
+                        {modoIntervencao === "completo" && <p className="text-[10px] font-semibold uppercase tracking-wide" style={{ color: "var(--c-danger)" }}>Aluno {indice + 1}</p>}
                         <h3 className={`${modoIntervencao === "compacto" ? "text-sm" : "mt-0.5 text-base"} font-bold`}>{aluno.aluno}</h3>
                         <p className={modoIntervencao === "compacto" ? "text-xs" : "text-sm"} style={{ color: "var(--text-secondary)" }}>{aluno.turma} · Nº {aluno.numeroChamada} · Média geral {aluno.mediaGeral.toLocaleString("pt-BR")}</p>
                       </div>
-                      <span className={`rounded-full font-bold ${modoIntervencao === "compacto" ? "px-2 py-1 text-xs" : "px-3 py-1 text-sm"}`} style={{ border: "1px solid var(--status-danger-bg)", color: "var(--status-danger-bg)" }}>{aluno.disciplinas.length} matérias críticas</span>
+                      <span className={`rounded-full font-bold ${modoIntervencao === "compacto" ? "px-2 py-1 text-xs" : "px-3 py-1 text-sm"}`} style={{ border: "1px solid var(--status-danger-bg)", color: "var(--c-danger)" }}>{aluno.disciplinas.length} matérias críticas</span>
                     </header>
                     <div className="tabela-intervencao overflow-x-auto">
                       <table className={`report-table w-full ${modoIntervencao === "compacto" ? "text-[11px]" : "text-xs"}`}>
                         <thead style={{ background: "var(--bg-app)", color: "var(--text-secondary)" }}><tr><th className="px-3 py-1.5 text-left">Matéria</th><th className="px-2 py-1.5 text-center">1º bim.</th><th className="px-2 py-1.5 text-center">2º bim.</th><th className="px-2 py-1.5 text-center">3º bim.</th><th className="px-2 py-1.5 text-center">4º bim.</th><th className="px-3 py-1.5 text-center">Média</th></tr></thead>
-                        <tbody>{aluno.disciplinas.map((disciplina) => <tr key={disciplina.disciplina} style={{ borderTop: "1px solid var(--border-subtle)" }}><td className={`px-3 font-semibold ${modoIntervencao === "compacto" ? "py-1" : "py-1.5"}`}>{disciplina.disciplina}</td>{[disciplina.b1, disciplina.b2, disciplina.b3, disciplina.b4].map((nota, bimestreAtual) => <td key={bimestreAtual} className={`px-2 text-center ${modoIntervencao === "compacto" ? "py-1" : "py-1.5"}`}>{nota === null ? "—" : nota.toLocaleString("pt-BR")}</td>)}<td className={`px-3 text-center font-bold ${modoIntervencao === "compacto" ? "py-1" : "py-1.5"}`} style={{ color: "var(--status-danger-bg)" }}>{disciplina.media.toLocaleString("pt-BR")}</td></tr>)}</tbody>
+                        <tbody>{aluno.disciplinas.map((disciplina) => <tr key={disciplina.disciplina} style={{ borderTop: "1px solid var(--border-subtle)" }}><td className={`px-3 font-semibold ${modoIntervencao === "compacto" ? "py-1" : "py-1.5"}`}>{disciplina.disciplina}</td>{[disciplina.b1, disciplina.b2, disciplina.b3, disciplina.b4].map((nota, bimestreAtual) => <td key={bimestreAtual} className={`px-2 text-center ${modoIntervencao === "compacto" ? "py-1" : "py-1.5"}`}>{nota === null ? "—" : nota.toLocaleString("pt-BR")}</td>)}<td className={`px-3 text-center font-bold ${modoIntervencao === "compacto" ? "py-1" : "py-1.5"}`} style={{ color: "var(--c-danger)" }}>{disciplina.media.toLocaleString("pt-BR")}</td></tr>)}</tbody>
                       </table>
                     </div>
                   </article>

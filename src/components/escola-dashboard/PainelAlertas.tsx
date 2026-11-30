@@ -34,9 +34,9 @@ type Filtro = "todos" | "critico" | "atencao"
 type Ordenacao = "risco" | "media_asc" | "media_desc" | "nome"
 
 function getBarColor(nota: number): string {
-  if (nota < 5) return "var(--status-danger-bg)"
+  if (nota < 5) return "var(--c-danger)"
   if (nota < 7) return "var(--status-warning-bg)"
-  return "var(--status-success-bg)"
+  return "var(--c-success)"
 }
 
 const inputStyle: React.CSSProperties = {
@@ -112,7 +112,7 @@ export default function PainelAlertas({ alunosAlerta, bimestre, turmas }: Props)
               style={{
                 background: "var(--status-danger-tint)",
                 borderRadius: "var(--radius-pill)",
-                color: "var(--status-danger-bg)",
+                color: "var(--c-danger)",
               }}
             >
               Monitoramento Pedagógico
@@ -148,7 +148,7 @@ export default function PainelAlertas({ alunosAlerta, bimestre, turmas }: Props)
               />
               <span
                 className="text-xs font-semibold uppercase tracking-wider"
-                style={{ color: "var(--status-danger-bg)" }}
+                style={{ color: "var(--c-danger)" }}
               >
                 Pré-Reprovado
               </span>
@@ -162,7 +162,7 @@ export default function PainelAlertas({ alunosAlerta, bimestre, turmas }: Props)
             <p className="mt-1.5 text-xs" style={{ color: "var(--text-secondary)" }}>
               3 ou mais disciplinas pré-reprovadas no ano
             </p>
-            <p className="mt-0.5 text-xs" style={{ color: "var(--text-secondary)", opacity: 0.6 }}>
+            <p className="mt-0.5 text-xs" style={{ color: "var(--text-secondary)" }}>
               Clique para filtrar
             </p>
           </button>
@@ -171,17 +171,17 @@ export default function PainelAlertas({ alunosAlerta, bimestre, turmas }: Props)
             onClick={() => setFiltro(f => f === "atencao" ? "todos" : "atencao")}
             className="p-5 text-left transition-all"
             style={{
-              border: `2px solid ${filtro === "atencao" ? "#E8860C" : "var(--border-subtle)"}`,
+              border: `2px solid ${filtro === "atencao" ? "var(--c-orange)" : "var(--border-subtle)"}`,
               borderRadius: "var(--radius-sm)",
               background: "var(--bg-card)",
               boxShadow: "var(--shadow-card)",
             }}
           >
             <div className="mb-2 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full" style={{ background: "#E8860C" }} />
+              <span className="h-2 w-2 rounded-full" style={{ background: "var(--c-orange)" }} />
               <span
                 className="text-xs font-semibold uppercase tracking-wider"
-                style={{ color: "#E8860C" }}
+                style={{ color: "var(--c-orange)" }}
               >
                 Atenção
               </span>
@@ -195,7 +195,7 @@ export default function PainelAlertas({ alunosAlerta, bimestre, turmas }: Props)
             <p className="mt-1.5 text-xs" style={{ color: "var(--text-secondary)" }}>
               1 ou 2 disciplinas pré-reprovadas no ano
             </p>
-            <p className="mt-0.5 text-xs" style={{ color: "var(--text-secondary)", opacity: 0.6 }}>
+            <p className="mt-0.5 text-xs" style={{ color: "var(--text-secondary)" }}>
               Clique para filtrar
             </p>
           </button>
@@ -250,10 +250,10 @@ export default function PainelAlertas({ alunosAlerta, bimestre, turmas }: Props)
                   background:
                     filtro === f
                       ? f === "critico"
-                        ? "var(--status-danger-bg)"
+                        ? "var(--status-danger-solid)"
                         : f === "atencao"
-                        ? "#E8860C"
-                        : "var(--brand-primary)"
+                        ? "#c2410c"
+                        : "var(--brand-primary-solid)"
                       : "transparent",
                   color: filtro === f ? "#FFFFFF" : "var(--text-secondary)",
                 }}
@@ -379,7 +379,7 @@ function StudentCard({
   onClick: () => void
 }) {
   const isCritico = aluno.status === "critico"
-  const statusColor = isCritico ? "var(--status-danger-bg)" : "#E8860C"
+  const statusColor = isCritico ? "var(--c-danger)" : "var(--c-orange)"
   const statusBg = isCritico ? "var(--status-danger-tint)" : "var(--status-warning-tint)"
   // Fundo sólido + texto em cima (badge/pill) precisa de mais contraste que texto-sobre-tint —
   // ver auditoria WCAG nos tokens "-solid" do globals.css.
@@ -430,7 +430,7 @@ function StudentCard({
             color: statusTextOnSolid,
           }}
         >
-          {isCritico ? "Pré-Reprovado" : "Atenção"}
+          {isCritico ? "▼ Pré-Reprovado" : "▲ Atenção"}
         </span>
       </div>
 
@@ -462,7 +462,7 @@ function StudentCard({
                 style={{
                   borderRadius: "var(--radius-pill)",
                   background: "var(--status-danger-tint)",
-                  color: "var(--status-danger-bg)",
+                  color: "var(--c-danger)",
                   border: "1px solid rgba(224,82,74,0.2)",
                 }}
               >
@@ -509,7 +509,7 @@ function DrawerContent({
   onClose: () => void
 }) {
   const isCritico = aluno.status === "critico"
-  const statusColor = isCritico ? "var(--status-danger-bg)" : "#E8860C"
+  const statusColor = isCritico ? "var(--c-danger)" : "var(--c-orange)"
   const statusSolidBg = isCritico ? "var(--status-danger-solid)" : "var(--status-warning-solid-bg)"
   const statusTextOnSolid = isCritico ? "#FFFFFF" : "var(--status-warning-solid-text)"
 
@@ -540,7 +540,7 @@ function DrawerContent({
             color: statusTextOnSolid,
           }}
         >
-          {isCritico ? "Pré-Reprovado" : "Ponto de Atenção"}
+          {isCritico ? "▼ Pré-Reprovado" : "▲ Ponto de Atenção"}
         </span>
       </div>
 
@@ -578,7 +578,7 @@ function DrawerContent({
               {aluno.totalDisciplinasRisco === 1 ? "disciplina pré-reprovada" : "disciplinas pré-reprovadas"}
             </span>
           </div>
-          <p className="mt-2 text-xs" style={{ color: "var(--text-secondary)", opacity: 0.7 }}>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-secondary)" }}>
             É essa contagem — não a média geral — que define o status do aluno: 3+ é Pré-Reprovado, 1–2 é Atenção.
           </p>
         </div>
@@ -616,7 +616,7 @@ function DrawerContent({
             </p>
             <p
               className="mt-1.5 text-xs"
-              style={{ color: "var(--text-secondary)", opacity: 0.6 }}
+              style={{ color: "var(--text-secondary)" }}
             >
               A baixa média resulta da combinação entre as disciplinas cursadas.
             </p>
@@ -669,7 +669,7 @@ function DisciplinaBar({
               style={{
                 borderRadius: "var(--radius-pill)",
                 background: "var(--status-warning-tint)",
-                color: "#7A5800",
+                color: "var(--status-warning-text)",
               }}
             >
               Conselho
@@ -681,10 +681,10 @@ function DisciplinaBar({
           style={{
             color:
               disciplina.nota < 5
-                ? "var(--status-danger-bg)"
+                ? "var(--c-danger)"
                 : disciplina.nota < 7
-                ? "#E8860C"
-                : "var(--status-success-bg)",
+                ? "var(--c-orange)"
+                : "var(--c-success)",
           }}
         >
           {disciplina.nota.toFixed(1).replace(".", ",")}

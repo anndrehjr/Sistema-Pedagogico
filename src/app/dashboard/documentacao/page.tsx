@@ -25,7 +25,7 @@ export default function DocumentacaoPage() {
         <header className="mb-6 overflow-hidden rounded-3xl border p-6 md:p-8" style={{ background: "radial-gradient(circle at 90% 0%,rgba(59,130,246,.20),transparent 38%),var(--bg-card)", borderColor: "rgba(59,130,246,.35)", boxShadow: "var(--shadow-card)" }}>
           <div className="flex flex-wrap items-start justify-between gap-5">
             <div>
-              <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold" style={{ background: "var(--bg-sidebar-active)", color: "var(--brand-primary)" }}>
+              <span className="inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-bold" style={{ background: "var(--bg-sidebar-active)", color: "var(--text-link)" }}>
                 <BookOpenText className="h-4 w-4" /> Manual atualizado
               </span>
               <h1 className="mt-4 text-3xl font-black md:text-4xl">Documentação do Sistema Pedagógico</h1>
@@ -39,7 +39,7 @@ export default function DocumentacaoPage() {
 
         <div className="grid items-start gap-6 xl:grid-cols-[290px_minmax(0,1fr)]">
           <aside className="rounded-2xl border p-4 xl:sticky xl:top-14" style={{ background: "var(--bg-card)", borderColor: "var(--border-subtle)", boxShadow: "var(--shadow-card)" }}>
-            <p className="mb-3 text-xs font-black uppercase tracking-[.16em]" style={{ color: "var(--brand-primary)" }}>Tópicos</p>
+            <p className="mb-3 text-xs font-black uppercase tracking-[.16em]" style={{ color: "var(--text-link)" }}>Tópicos</p>
             <nav className="max-h-[72vh] space-y-1 overflow-y-auto pr-1" aria-label="Tópicos da documentação">
               {topicos.map((topico) => <a key={topico} href={`#${slug(topico)}`} className="block rounded-lg px-3 py-2 text-sm transition hover:bg-white/5" style={{ color: "var(--text-secondary)" }}>{topico}</a>)}
             </nav>
@@ -56,12 +56,12 @@ export default function DocumentacaoPage() {
                 ul: ({ children }) => <ul className="my-4 list-disc space-y-2 pl-6" style={{ color: "var(--text-secondary)" }}>{children}</ul>,
                 ol: ({ children }) => <ol className="my-4 list-decimal space-y-2 pl-6" style={{ color: "var(--text-secondary)" }}>{children}</ol>,
                 strong: ({ children }) => <strong style={{ color: "var(--text-primary)" }}>{children}</strong>,
-                code: ({ children }) => <code className="rounded-md px-1.5 py-0.5 text-sm" style={{ background: "var(--bg-app)", color: "var(--brand-primary)" }}>{children}</code>,
+                code: ({ children }) => <code className="rounded-md px-1.5 py-0.5 text-sm" style={{ background: "var(--bg-app)", color: "var(--text-link)" }}>{children}</code>,
                 table: ({ children }) => <div className="my-5 overflow-x-auto rounded-xl border" style={{ borderColor: "var(--border-subtle)" }}><table className="w-full min-w-[700px] text-sm">{children}</table></div>,
                 thead: ({ children }) => <thead style={{ background: "var(--bg-app)" }}>{children}</thead>,
                 th: ({ children }) => <th className="px-4 py-3 text-left font-bold">{children}</th>,
                 td: ({ children }) => <td className="border-t px-4 py-3 align-top" style={{ borderColor: "var(--border-subtle)", color: "var(--text-secondary)" }}>{children}</td>,
-                a: ({ href, children }) => <a href={href} className="font-semibold underline underline-offset-2" style={{ color: "var(--brand-primary)" }}>{children}</a>,
+                a: ({ href, children }) => <a href={href} className="font-semibold underline underline-offset-2" style={{ color: "var(--text-link)" }}>{children}</a>,
               }}
             >
               {conteudo}

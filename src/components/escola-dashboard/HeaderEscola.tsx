@@ -56,7 +56,7 @@ export default function HeaderEscola({
               borderRadius: "var(--radius-sm)",
             }}
           >
-            <School className="h-7 w-7" style={{ color: "var(--brand-primary)" }} />
+            <School className="h-7 w-7" style={{ color: "var(--text-link)" }} />
           </div>
 
           <div>
@@ -104,7 +104,7 @@ export default function HeaderEscola({
                   style={{
                     background: "var(--bg-sidebar-active)",
                     borderRadius: "var(--radius-pill)",
-                    color: "var(--brand-primary)",
+                    color: "var(--text-link)",
                   }}
                 >
                   Turma selecionada

@@ -35,10 +35,10 @@ type Props = {
 };
 
 function corPorMedia(media: number): string {
-  if (media < 5) return "#ef4444";
-  if (media < 7) return "#eab308";
-  if (media < 8) return "#22c55e";
-  return "#3b82f6";
+  if (media < 5) return "var(--c-danger)";
+  if (media < 7) return "var(--c-warn)";
+  if (media < 8) return "var(--c-success)";
+  return "var(--c-info)";
 }
 
 function nomeBimestre(bimestre: number): string {
@@ -90,7 +90,7 @@ function TooltipCustom(props: {
       </p>
       <p className="mt-1 text-sm" style={{ color: textSecondary }}>{d.totalNotas} notas</p>
       {d.alunosCriticos > 0 && (
-        <p className="mt-0.5 text-xs text-red-400">{d.alunosCriticos} pré-reprovados</p>
+        <p className="mt-0.5 text-xs txt-danger">{d.alunosCriticos} pré-reprovados</p>
       )}
     </div>
   );
@@ -174,10 +174,10 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
   if (erro) {
     return (
       <div className="rounded-3xl border border-red-900 bg-red-950/30 p-8 shadow-2xl backdrop-blur">
-        <p className="text-red-300">Erro ao carregar tendência: {erro}</p>
+        <p className="txt-danger">Erro ao carregar tendência: {erro}</p>
         <button
           onClick={() => setRefreshKey((k) => k + 1)}
-          className="mt-4 rounded-2xl border border-red-700 bg-red-900/40 px-4 py-2 text-sm font-semibold text-red-200 transition hover:bg-red-900/60"
+          className="mt-4 rounded-2xl border box-erro border px-4 py-2 text-sm font-semibold txt-danger transition hover:brightness-95"
         >
           Tentar novamente
         </button>
@@ -246,20 +246,20 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
           >
             <div className="flex items-center justify-center gap-1.5">
               {delta >= 0 ? (
-                <ArrowUp className="h-5 w-5 text-green-400" />
+                <ArrowUp className="h-5 w-5 txt-success" />
               ) : (
-                <ArrowDown className="h-5 w-5 text-red-400" />
+                <ArrowDown className="h-5 w-5 txt-danger" />
               )}
               <span
                 className={`text-3xl font-black ${
-                  delta >= 0 ? "text-green-300" : "text-red-300"
+                  delta >= 0 ? "txt-success" : "txt-danger"
                 }`}
               >
                 {delta >= 0 ? "+" : ""}
                 {delta.toFixed(1)}
               </span>
             </div>
-            <p className={`mt-1 text-xs font-semibold ${delta >= 0 ? "text-green-600" : "text-red-600"}`}>
+            <p className={`mt-1 text-xs font-semibold ${delta >= 0 ? "txt-success" : "txt-danger"}`}>
               {primeiro?.label} {'->'} {ultimo?.label}
             </p>
           </div>
@@ -309,13 +309,13 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
 
               <ReferenceLine
                 y={5}
-                stroke="#ef4444"
+                stroke="var(--c-danger)"
                 strokeDasharray="5 4"
                 strokeOpacity={0.5}
                 label={{
                   value: "5,0 básico",
                   position: "right",
-                  fill: "#ef4444",
+                  fill: "var(--c-danger)",
                   fontSize: 11,
                   fontWeight: 700,
                 }}
@@ -323,13 +323,13 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
 
               <ReferenceLine
                 y={7}
-                stroke="#22c55e"
+                stroke="var(--c-success)"
                 strokeDasharray="5 4"
                 strokeOpacity={0.5}
                 label={{
                   value: "7,0 adequado",
                   position: "right",
-                  fill: "#22c55e",
+                  fill: "var(--c-success)",
                   fontSize: 11,
                   fontWeight: 700,
                 }}
@@ -397,8 +397,8 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
                     }
                   : {
                       borderColor: "var(--border-subtle)",
+                      borderStyle: "dashed",
                       background: "var(--bg-app)",
-                      opacity: 0.5,
                     }
               }
             >
@@ -415,7 +415,7 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
                   color:
                     p.temDados && p.media !== null
                       ? corPorMedia(p.media)
-                      : "var(--border-subtle)",
+                      : "var(--text-secondary)",
                 }}
               >
                 {p.temDados && p.media !== null ? p.media.toFixed(1) : "-"}
@@ -427,7 +427,7 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
                     {p.totalNotas} notas
                   </p>
                 ) : (
-                  <p className="text-xs" style={{ color: "var(--border-subtle)" }}>
+                  <p className="text-xs" style={{ color: "var(--text-secondary)" }}>
                     sem dados
                   </p>
                 )}
@@ -435,7 +435,7 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
                 {deltaBim !== null && (
                   <span
                     className={`flex items-center gap-0.5 text-xs font-black ${
-                      deltaBim >= 0 ? "text-green-500" : "text-red-500"
+                      deltaBim >= 0 ? "txt-success" : "txt-danger"
                     }`}
                   >
                     {deltaBim >= 0 ? (
@@ -455,10 +455,10 @@ export default function TendenciaBimestres({ turmaId, escolaId }: Props) {
       {/* Legend */}
       <div className="relative z-10 mt-5 flex flex-wrap gap-3">
         {[
-          { cor: "#ef4444", texto: "< 5,0 Abaixo do Básico" },
-          { cor: "#eab308", texto: "5,0–6,9 Básico" },
-          { cor: "#22c55e", texto: "7,0–7,9 Adequado" },
-          { cor: "#3b82f6", texto: "8,0–10 Avançado" },
+          { cor: "var(--c-danger)", texto: "< 5,0 Abaixo do Básico" },
+          { cor: "var(--c-warn)", texto: "5,0–6,9 Básico" },
+          { cor: "var(--c-success)", texto: "7,0–7,9 Adequado" },
+          { cor: "var(--c-info)", texto: "8,0–10 Avançado" },
         ].map(({ cor, texto }) => (
           <div
             key={texto}

@@ -36,7 +36,7 @@ export default function AnalyticsHeaderNav({ nome, cidade, estado, bimestre, ano
             className="flex h-14 w-14 shrink-0 items-center justify-center"
             style={{ background: "var(--bg-app)", border: "1px solid var(--border-subtle)", borderRadius: "var(--radius-sm)" }}
           >
-            <School className="h-7 w-7" style={{ color: "var(--brand-primary)" }} />
+            <School className="h-7 w-7" style={{ color: "var(--text-link)" }} />
           </div>
           <div>
             <div

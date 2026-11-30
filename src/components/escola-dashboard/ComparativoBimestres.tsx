@@ -39,7 +39,7 @@ const CORES_BIMESTRES = [
   "var(--text-secondary)",
   "var(--brand-primary)",
   "#8b5cf6",
-  "var(--status-success-bg)",
+  "var(--c-success)",
 ];
 const cardStyle: React.CSSProperties = {
   borderRadius: "1.5rem",
@@ -62,7 +62,7 @@ function DeltaBadge({ delta, invertido = false, percentual = false }: { delta: n
     return <span className="inline-flex items-center gap-1 text-sm font-bold" style={{ color: "var(--text-secondary)" }}><Minus className="h-3 w-3" /> sem variação</span>;
   }
   const bom = invertido ? delta < 0 : delta > 0;
-  const cor = bom ? "var(--status-success-bg)" : "var(--status-danger-bg)";
+  const cor = bom ? "var(--c-success)" : "var(--status-danger-bg)";
   const bg = bom ? "var(--status-success-tint)" : "var(--status-danger-tint)";
   return (
     <span className="inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-sm font-black" style={{ color: cor, background: bg, borderColor: cor }}>
@@ -175,8 +175,8 @@ export default function ComparativoBimestres({ turmaId, escolaId, bimestreFinal 
   if (erro) {
     return (
       <div className="p-8" style={{ ...cardStyle, borderColor: "var(--status-danger-bg)", background: "var(--status-danger-tint)" }}>
-        <p style={{ color: "var(--status-danger-bg)" }}>Erro ao carregar comparativo: {erro}</p>
-        <button onClick={() => setRefreshKey((atual) => atual + 1)} className="mt-4 rounded-2xl border px-4 py-2 text-sm font-semibold" style={{ borderColor: "var(--status-danger-bg)", color: "var(--status-danger-bg)" }}>Tentar novamente</button>
+        <p style={{ color: "var(--c-danger)" }}>Erro ao carregar comparativo: {erro}</p>
+        <button onClick={() => setRefreshKey((atual) => atual + 1)} className="mt-4 rounded-2xl border px-4 py-2 text-sm font-semibold" style={{ borderColor: "var(--status-danger-bg)", color: "var(--c-danger)" }}>Tentar novamente</button>
       </div>
     );
   }
@@ -196,7 +196,7 @@ export default function ComparativoBimestres({ turmaId, escolaId, bimestreFinal 
           <p className="mt-2 text-sm leading-relaxed md:text-base" style={{ color: "var(--text-secondary)" }}>Comparação de desempenho entre {nomesBimestres} no ano letivo de {data.anoLetivo}.</p>
           {bimestresSemDados.length > 0 && (
             <div className="mt-4 flex flex-wrap gap-2">
-              {bimestresSemDados.map((snapshot) => <span key={snapshot.bimestre} className="rounded-full border px-3 py-1 text-xs font-semibold" style={{ borderColor: "var(--status-warning-bg)", background: "var(--status-warning-tint)", color: "#7A5800" }}>B{snapshot.bimestre} aguardando notas</span>)}
+              {bimestresSemDados.map((snapshot) => <span key={snapshot.bimestre} className="rounded-full border px-3 py-1 text-xs font-semibold" style={{ borderColor: "var(--status-warning-bg)", background: "var(--status-warning-tint)", color: "var(--status-warning-text)" }}>B{snapshot.bimestre} aguardando notas</span>)}
             </div>
           )}
         </div>
@@ -231,20 +231,20 @@ export default function ComparativoBimestres({ turmaId, escolaId, bimestreFinal 
           <section className="p-6 shadow-2xl backdrop-blur md:p-8" style={cardStyle}>
             <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div>
-                <div className="mb-3 inline-flex rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--status-danger-bg)", background: "var(--status-danger-tint)", color: "var(--status-danger-bg)" }}>Índice de risco pedagógico</div>
+                <div className="mb-3 inline-flex rounded-full border px-3 py-1 text-xs font-medium" style={{ borderColor: "var(--status-danger-bg)", background: "var(--status-danger-tint)", color: "var(--c-danger)" }}>Índice de risco pedagógico</div>
                 <h3 className="text-xl font-black tracking-tight md:text-2xl">Alunos que precisam de intervenção</h3>
                 <p className="mt-2 max-w-3xl text-sm leading-relaxed" style={{ color: "var(--text-secondary)" }}>
                   Médias acumuladas do 1º ao {data.indiceRisco.ateBimestre}º bimestre. Aparecem aqui os alunos com {data.indiceRisco.minimoDisciplinas} ou mais disciplinas abaixo de {data.indiceRisco.mediaLimite.toFixed(1)}.
                 </p>
               </div>
               <div className="rounded-2xl border px-5 py-3 text-center" style={{ borderColor: "var(--status-danger-bg)", background: "var(--status-danger-tint)" }}>
-                <p className="text-3xl font-black" style={{ color: "var(--status-danger-bg)" }}>{data.indiceRisco.alunos.length}</p>
-                <p className="text-xs font-semibold" style={{ color: "var(--status-danger-bg)" }}>alunos em risco</p>
+                <p className="text-3xl font-black" style={{ color: "var(--c-danger)" }}>{data.indiceRisco.alunos.length}</p>
+                <p className="text-xs font-semibold" style={{ color: "var(--c-danger)" }}>alunos em risco</p>
               </div>
             </div>
 
             {data.indiceRisco.alunos.length === 0 ? (
-              <div className="rounded-2xl border p-6 text-center text-sm" style={{ borderColor: "var(--status-success-bg)", background: "var(--status-success-tint)", color: "var(--status-success-bg)" }}>
+              <div className="rounded-2xl border p-6 text-center text-sm" style={{ borderColor: "var(--status-success-bg)", background: "var(--status-success-tint)", color: "var(--c-success)" }}>
                 Nenhum aluno possui {data.indiceRisco.minimoDisciplinas} ou mais disciplinas com média abaixo de {data.indiceRisco.mediaLimite.toFixed(1)} neste período.
               </div>
             ) : (
@@ -252,18 +252,18 @@ export default function ComparativoBimestres({ turmaId, escolaId, bimestreFinal 
                 {data.indiceRisco.alunos.map((aluno, indice) => (
                   <article key={aluno.alunoId} className="rounded-2xl border p-4 md:p-5" style={{ borderColor: "var(--status-danger-bg)", background: "var(--status-danger-tint)" }}>
                     <div className="flex flex-wrap items-center gap-3">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-sm font-black" style={{ borderColor: "var(--status-danger-bg)", color: "var(--status-danger-bg)" }}>{indice + 1}</span>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border text-sm font-black" style={{ borderColor: "var(--status-danger-bg)", color: "var(--c-danger)" }}>{indice + 1}</span>
                       <div className="min-w-0 flex-1">
                         <p className="font-black">{aluno.nome}</p>
                         <p className="text-xs" style={{ color: "var(--text-secondary)" }}>Nº {aluno.numeroChamada} · Média geral atual {aluno.mediaGeral.toFixed(1)}</p>
                       </div>
-                      <span className="rounded-full border px-3 py-1 text-sm font-black" style={{ borderColor: "var(--status-danger-bg)", color: "var(--status-danger-bg)" }}>{aluno.disciplinasCriticas.length} matérias críticas</span>
+                      <span className="rounded-full border px-3 py-1 text-sm font-black" style={{ borderColor: "var(--status-danger-bg)", color: "var(--c-danger)" }}>{aluno.disciplinasCriticas.length} matérias críticas</span>
                     </div>
                     <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                       {aluno.disciplinasCriticas.map((disciplina) => (
                         <div key={disciplina.disciplinaId} className="flex items-center justify-between gap-3 rounded-xl border px-3 py-2" style={{ borderColor: "var(--border-subtle)", background: "var(--bg-card)" }}>
                           <span className="min-w-0 truncate text-sm font-semibold">{disciplina.nome}</span>
-                          <span className="shrink-0 text-sm font-black" style={{ color: "var(--status-danger-bg)" }}>{disciplina.media.toFixed(1)}</span>
+                          <span className="shrink-0 text-sm font-black" style={{ color: "var(--c-danger)" }}>{disciplina.media.toFixed(1)}</span>
                         </div>
                       ))}
                     </div>

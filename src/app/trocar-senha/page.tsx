@@ -84,7 +84,7 @@ export default function TrocarSenhaPage() {
               className="flex h-10 w-10 shrink-0 items-center justify-center"
               style={{ background: "var(--bg-sidebar-active)", borderRadius: "var(--radius-sm)" }}
             >
-              <ShieldCheck className="h-5 w-5" style={{ color: "var(--brand-primary)" }} />
+              <ShieldCheck className="h-5 w-5" style={{ color: "var(--text-link)" }} />
             </div>
             <div>
               <h1 className="text-xl" style={{ color: "var(--text-primary)", fontWeight: "var(--font-weight-semibold)" }}>
@@ -103,7 +103,7 @@ export default function TrocarSenhaPage() {
               style={{
                 border: "1px solid var(--brand-accent-red)",
                 background: "var(--status-danger-tint)",
-                color: "var(--brand-accent-red)",
+                color: "var(--c-danger)",
                 borderRadius: "var(--radius-sm)",
               }}
             >

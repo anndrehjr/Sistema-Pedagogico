@@ -184,10 +184,10 @@ function AvaliacoesConteudo() {
 
   return (
     <main className="min-h-screen p-6 md:p-8" style={{ background: "var(--bg-app)", color: "var(--text-primary)" }}>
-      <div className="flex items-center gap-3"><ClipboardCheck className="h-6 w-6" style={{ color: "var(--brand-primary)" }} />
+      <div className="flex items-center gap-3"><ClipboardCheck className="h-6 w-6" style={{ color: "var(--text-link)" }} />
         <div><h1 className="text-2xl font-bold">Avaliações e recuperação</h1><p className="text-sm" style={{ color: "var(--text-secondary)" }}>Resultados detalhados, média ponderada e recuperação real.</p></div>
       </div>
-      {(erro || mensagem) && <div className="mt-4 p-3 text-sm" style={{ ...field, color: erro ? "var(--status-danger-bg)" : "var(--status-success-bg)" }}>{erro ?? mensagem}</div>}
+      {(erro || mensagem) && <div className="mt-4 p-3 text-sm" style={{ ...field, color: erro ? "var(--c-danger)" : "var(--status-success-bg)" }}>{erro ?? mensagem}</div>}
 
       <section className="mt-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6" style={card}>
         <StyledSelect value={escolaId} onChange={(event) => void carregarEscolas(event.target.value)} className="p-2 text-sm" style={field} disabled={escolas.length <= 1}>{escolas.map((item) => <option key={item.id} value={item.id}>{item.nome}</option>)}</StyledSelect>

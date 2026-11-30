@@ -13,24 +13,24 @@ type Props = {
 
 function corMedia(m: number | null) {
   if (m === null) return "var(--text-secondary)";
-  if (m < 5) return "#ef4444";
-  if (m < 7) return "#eab308";
-  if (m < 8) return "#22c55e";
-  return "#3b82f6";
+  if (m < 5) return "var(--c-danger)";
+  if (m < 7) return "var(--c-warn)";
+  if (m < 8) return "var(--c-success)";
+  return "var(--c-info)";
 }
 
 function SubTabela({ titulo, disciplinas, bimestreAtual }: { titulo: string; disciplinas: DisciplinaRow[]; bimestreAtual: number }) {
   if (disciplinas.length === 0) {
     return (
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--brand-primary)" }}>{titulo}</p>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-link)" }}>{titulo}</p>
         <p className="text-sm" style={{ color: "var(--text-secondary)" }}>Sem dados ainda.</p>
       </div>
     );
   }
   return (
     <div>
-      <p className="mb-2 text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--brand-primary)" }}>{titulo}</p>
+      <p className="mb-2 text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-link)" }}>{titulo}</p>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
@@ -63,12 +63,12 @@ function SubTabela({ titulo, disciplinas, bimestreAtual }: { titulo: string; dis
                     {b.temDados && b.media !== null ? (
                       <span
                         className="inline-block rounded-lg px-2 py-1 text-xs font-bold"
-                        style={{ color: corMedia(b.media), background: corMedia(b.media) + "22" }}
+                        style={{ color: corMedia(b.media), background: `color-mix(in srgb, ${corMedia(b.media)} 13%, transparent)` }}
                       >
                         {b.media.toFixed(1)}
                       </span>
                     ) : (
-                      <span className="text-xs" style={{ color: "var(--border-subtle)" }}>-</span>
+                      <span className="text-xs" style={{ color: "var(--text-secondary)" }}>-</span>
                     )}
                   </td>
                 ))}
@@ -76,12 +76,12 @@ function SubTabela({ titulo, disciplinas, bimestreAtual }: { titulo: string; dis
                   {row.evolucao !== null ? (
                     <span
                       className="inline-flex items-center gap-0.5 rounded-full px-2 py-1 text-xs font-bold"
-                      style={{ color: row.evolucao >= 0 ? "#22c55e" : "#ef4444", background: (row.evolucao >= 0 ? "#22c55e" : "#ef4444") + "22" }}
+                      style={{ color: row.evolucao >= 0 ? "var(--c-success)" : "var(--c-danger)", background: `color-mix(in srgb, ${row.evolucao >= 0 ? "var(--c-success)" : "var(--c-danger)"} 13%, transparent)` }}
                     >
                       {row.evolucao >= 0 ? "+" : ""}{row.evolucao.toFixed(1)}
                     </span>
                   ) : (
-                    <span className="text-xs" style={{ color: "var(--border-subtle)" }}>-</span>
+                    <span className="text-xs" style={{ color: "var(--text-secondary)" }}>-</span>
                   )}
                 </td>
               </tr>
@@ -122,10 +122,10 @@ export default function TabelaComparativa({ disciplinasFundamental, disciplinasM
 
       <div className="mt-6 flex flex-wrap gap-3">
         {[
-          { cor: "#ef4444", texto: "< 5,0 Abaixo do Básico" },
-          { cor: "#eab308", texto: "5,0-6,9 Básico" },
-          { cor: "#22c55e", texto: "7,0–7,9 Adequado" },
-          { cor: "#3b82f6", texto: "8,0–10 Avançado" },
+          { cor: "var(--c-danger)", texto: "< 5,0 Abaixo do Básico" },
+          { cor: "var(--c-warn)", texto: "5,0-6,9 Básico" },
+          { cor: "var(--c-success)", texto: "7,0–7,9 Adequado" },
+          { cor: "var(--c-info)", texto: "8,0–10 Avançado" },
         ].map(({ cor, texto }) => (
           <div
             key={texto}

@@ -119,9 +119,9 @@ function DiarioConteudo() {
 
   return (
     <main className="min-h-screen p-6 md:p-8" style={{ background: "var(--bg-app)", color: "var(--text-primary)" }}>
-      <div className="flex items-center gap-3"><BookOpen className="h-6 w-6" style={{ color: "var(--brand-primary)" }} /><div><h1 className="text-2xl font-bold">Diário de classe</h1><p className="text-sm" style={{ color: "var(--text-secondary)" }}>Lançamento por turma, disciplina, bimestre e matrícula anual.</p></div></div>
+      <div className="flex items-center gap-3"><BookOpen className="h-6 w-6" style={{ color: "var(--text-link)" }} /><div><h1 className="text-2xl font-bold">Diário de classe</h1><p className="text-sm" style={{ color: "var(--text-secondary)" }}>Lançamento por turma, disciplina, bimestre e matrícula anual.</p></div></div>
 
-      {(erro || mensagem) && <div className="mt-4 p-3 text-sm" style={{ ...field, color: erro ? "var(--status-danger-bg)" : "var(--status-success-bg)" }}>{erro ?? mensagem}</div>}
+      {(erro || mensagem) && <div className="mt-4 p-3 text-sm" style={{ ...field, color: erro ? "var(--c-danger)" : "var(--status-success-bg)" }}>{erro ?? mensagem}</div>}
 
       <div className="mt-6 grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-6" style={{ ...field, background: "var(--bg-card)" }}>
         <StyledSelect value={escolaId} onChange={(e) => void carregarEscola(e.target.value)} className="p-2 text-sm" style={field} disabled={escolas.length <= 1}>{escolas.map((e) => <option key={e.id} value={e.id}>{e.nome}</option>)}</StyledSelect>

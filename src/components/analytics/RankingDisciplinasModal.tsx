@@ -37,14 +37,14 @@ function Tabela({ itens, foco }: { itens: RankingItem[]; foco: "melhor" | "criti
               <td className="p-2.5 font-medium">{item.nome}</td>
               <td
                 className="p-2.5 text-right font-semibold"
-                style={{ color: (item.media ?? 0) < 5 ? "var(--status-danger-bg)" : (item.media ?? 0) < 7 ? "var(--status-warning-bg)" : "var(--status-success-bg)" }}
+                style={{ color: (item.media ?? 0) < 5 ? "var(--c-danger)" : (item.media ?? 0) < 7 ? "var(--status-warning-bg)" : "var(--status-success-bg)" }}
               >
                 {item.media?.toFixed(1) ?? "—"}
               </td>
-              <td className="p-2.5 text-right" style={{ color: item.evolucao === null ? "var(--text-secondary)" : item.evolucao > 0 ? "var(--status-success-bg)" : item.evolucao < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}>
+              <td className="p-2.5 text-right" style={{ color: item.evolucao === null ? "var(--text-secondary)" : item.evolucao > 0 ? "var(--c-success)" : item.evolucao < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}>
                 {item.evolucao === null ? "—" : `${item.evolucao > 0 ? "+" : ""}${item.evolucao.toFixed(1)}`}
               </td>
-              <td className="p-2.5 text-right" style={{ color: item.deltaUltimoBimestre === null ? "var(--text-secondary)" : item.deltaUltimoBimestre > 0 ? "var(--status-success-bg)" : item.deltaUltimoBimestre < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}>
+              <td className="p-2.5 text-right" style={{ color: item.deltaUltimoBimestre === null ? "var(--text-secondary)" : item.deltaUltimoBimestre > 0 ? "var(--c-success)" : item.deltaUltimoBimestre < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}>
                 {item.deltaUltimoBimestre === null ? "—" : `${item.deltaUltimoBimestre > 0 ? "+" : ""}${item.deltaUltimoBimestre.toFixed(1)}`}
               </td>
             </tr>
@@ -59,13 +59,13 @@ export default function RankingDisciplinasModal({ fundamental, medio, foco }: Pr
   return (
     <div className="space-y-6">
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--brand-primary)" }}>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-link)" }}>
           Ensino Fundamental
         </p>
         <Tabela itens={fundamental} foco={foco} />
       </div>
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--brand-primary)" }}>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-link)" }}>
           Ensino Médio
         </p>
         <Tabela itens={medio} foco={foco} />

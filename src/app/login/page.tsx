@@ -85,7 +85,7 @@ export default function LoginPage() {
               style={{
                 border: "1px solid var(--brand-accent-red)",
                 background: "var(--status-danger-tint)",
-                color: "var(--brand-accent-red)",
+                color: "var(--c-danger)",
                 borderRadius: "var(--radius-sm)",
               }}
             >

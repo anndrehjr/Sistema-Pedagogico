@@ -46,16 +46,16 @@ export default function EvolucaoTurmasModal({ rankingTurmas }: Props) {
   return (
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--status-success-bg)" }}>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--c-success)" }}>
           Mais evoluíram no ano
         </p>
-        <Lista itens={maisEvoluiram} cor="var(--status-success-bg)" />
+        <Lista itens={maisEvoluiram} cor="var(--c-success)" />
       </div>
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--status-danger-bg)" }}>
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--c-danger)" }}>
           Mais caíram no ano
         </p>
-        <Lista itens={maisCairam} cor="var(--status-danger-bg)" />
+        <Lista itens={maisCairam} cor="var(--c-danger)" />
       </div>
       {comEvolucao.length === 0 && (
         <p className="text-sm md:col-span-2" style={{ color: "var(--text-secondary)" }}>

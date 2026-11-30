@@ -20,27 +20,27 @@ function getSeveridade(percentual: number) {
   if (percentual >= 30)
     return {
       label: "Crítico",
-      badgeBg: "var(--status-danger-bg)",
+      badgeBg: "var(--status-danger-solid)",
       badgeColor: "#FFFFFF",
       barColor: "var(--status-danger-bg)",
     };
   if (percentual >= 20)
     return {
       label: "Alerta",
-      badgeBg: "#E8860C",
+      badgeBg: "#c2410c",
       badgeColor: "#FFFFFF",
-      barColor: "#E8860C",
+      barColor: "var(--c-orange)",
     };
   if (percentual >= 10)
     return {
       label: "Atenção",
-      badgeBg: "var(--status-warning-bg)",
-      badgeColor: "var(--text-primary)",
+      badgeBg: "var(--status-warning-solid-bg)",
+      badgeColor: "var(--status-warning-solid-text)",
       barColor: "var(--status-warning-bg)",
     };
   return {
     label: "Bom",
-    badgeBg: "var(--status-success-bg)",
+    badgeBg: "var(--status-success-solid)",
     badgeColor: "#FFFFFF",
     barColor: "var(--status-success-bg)",
   };
@@ -113,7 +113,7 @@ function GraficoDisciplinas({
                   style={{
                     background: "var(--border-subtle)",
                     borderRadius: "var(--radius-sm)",
-                    color: "var(--text-secondary)",
+                    color: "var(--text-primary)",
                   }}
                 >
                   {index + 1}

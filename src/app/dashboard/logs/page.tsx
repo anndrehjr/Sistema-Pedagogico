@@ -109,7 +109,7 @@ function ConteudoLogs() {
         </button>
       </form>
 
-      {erro && <p className="mt-4 p-3 text-sm" style={{ ...inputStyle, color: "var(--status-danger-bg)" }}>{erro}</p>}
+      {erro && <p className="mt-4 p-3 text-sm" style={{ ...inputStyle, color: "var(--c-danger)" }}>{erro}</p>}
 
       <div className="mt-6 overflow-x-auto" style={{ borderRadius: "var(--radius-sm)", border: "1px solid var(--border-subtle)", background: "var(--bg-card)", boxShadow: "var(--shadow-card)" }}>
         <table className="w-full min-w-[860px] text-sm">
@@ -130,7 +130,7 @@ function ConteudoLogs() {
                   <td className="px-4 py-3"><div>{log.usuario_email ?? "-"}</div><div className="text-xs" style={{ color: "var(--text-secondary)" }}>{log.role ?? "-"}</div></td>
                   <td className="px-4 py-3 font-medium">{log.acao}</td>
                   <td className="px-4 py-3"><div>{log.tabela ?? "-"}</div><div className="max-w-44 truncate text-xs" title={log.registro_id ?? ""} style={{ color: "var(--text-secondary)" }}>{log.registro_id ?? "-"}</div></td>
-                  <td className="px-4 py-3" style={{ color: log.sucesso ? "var(--status-success-bg)" : "var(--status-danger-bg)" }}>{log.sucesso ? "OK" : "Falha"}</td>
+                  <td className="px-4 py-3" style={{ color: log.sucesso ? "var(--c-success)" : "var(--status-danger-bg)" }}>{log.sucesso ? "OK" : "Falha"}</td>
                   <td className="px-4 py-3">
                     <button type="button" aria-expanded={aberto === log.id} onClick={() => setAberto(aberto === log.id ? null : log.id)}
                       className="px-3 py-1 text-xs font-semibold" style={inputStyle}>

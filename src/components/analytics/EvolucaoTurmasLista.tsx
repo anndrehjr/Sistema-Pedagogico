@@ -13,10 +13,10 @@ type Props = {
 
 function corMedia(m: number | null) {
   if (m === null) return "var(--text-secondary)";
-  if (m < 5) return "#ef4444";
-  if (m < 7) return "#eab308";
-  if (m < 8) return "#22c55e";
-  return "#3b82f6";
+  if (m < 5) return "var(--c-danger)";
+  if (m < 7) return "var(--c-warn)";
+  if (m < 8) return "var(--c-success)";
+  return "var(--c-info)";
 }
 
 export default function EvolucaoTurmasLista({ turmas, bimestreAtual }: Props) {
@@ -52,9 +52,9 @@ export default function EvolucaoTurmasLista({ turmas, bimestreAtual }: Props) {
           const barWidth = t.media !== null ? Math.min(100, (t.media / 10) * 100) : 0;
           const deltaIcon = t.delta === null ? null : t.delta > 0 ? "+" : t.delta < 0 ? "" : "";
           const deltaCor = t.delta === null ? "var(--text-secondary)"
-            : t.delta > 0 ? "#22c55e"
-            : t.delta < 0 ? "#ef4444"
-            : "#eab308";
+            : t.delta > 0 ? "var(--c-success)"
+            : t.delta < 0 ? "var(--c-danger)"
+            : "var(--c-warn)";
 
           return (
             <div
@@ -88,7 +88,7 @@ export default function EvolucaoTurmasLista({ turmas, bimestreAtual }: Props) {
                       {deltaIcon}{t.delta.toFixed(1)}
                     </span>
                   ) : (
-                    <span className="text-xs" style={{ color: "var(--border-subtle)" }}>-</span>
+                    <span className="text-xs" style={{ color: "var(--text-secondary)" }}>-</span>
                   )}
                 </div>
               )}

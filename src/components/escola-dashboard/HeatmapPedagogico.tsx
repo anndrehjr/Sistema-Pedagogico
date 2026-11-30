@@ -32,16 +32,25 @@ type HeatmapData = {
   }[];
 };
 
+/** Faixa da nota com simbolo + nome, para nao depender so da cor (TV, daltonismo, impressao P&B). */
+function faixaNota(nota: number | null): { simbolo: string; nome: string } {
+  if (nota === null) return { simbolo: "", nome: "Sem nota" };
+  if (nota < 5) return { simbolo: "▼", nome: "Abaixo do Básico" };
+  if (nota < 7) return { simbolo: "●", nome: "Básico" };
+  if (nota < 8) return { simbolo: "▲", nome: "Adequado" };
+  return { simbolo: "★", nome: "Avançado" };
+}
+
 function getStyleNota(nota: number | null): React.CSSProperties {
   if (nota === null)
-    return { background: "var(--border-subtle)", color: "var(--text-secondary)" };
+    return { background: "var(--border-subtle)", color: "var(--text-primary)" };
   if (nota < 5)
-    return { background: "var(--status-danger-tint)", color: "var(--status-danger-bg)" };
+    return { background: "var(--status-danger-tint)", color: "var(--c-danger)" };
   if (nota < 7)
-    return { background: "var(--status-warning-tint)", color: "var(--status-warning-bg)" };
+    return { background: "var(--status-warning-tint)", color: "var(--c-warn)" };
   if (nota < 8)
-    return { background: "var(--status-success-tint)", color: "var(--status-success-bg)" };
-  return { background: "rgba(91,156,246,0.18)", color: "var(--brand-primary)" };
+    return { background: "var(--status-success-tint)", color: "var(--c-success)" };
+  return { background: "rgba(91,156,246,0.18)", color: "var(--text-link)" };
 }
 
 type Props = {
@@ -133,10 +142,10 @@ export default function HeatmapPedagogico({ bimestre, turmaId, escolaId }: Props
   if (erro) {
     return (
       <div className="rounded-3xl border border-red-900 bg-red-950/30 p-8 shadow-2xl backdrop-blur">
-        <p className="text-red-300">Erro ao carregar heatmap: {erro}</p>
+        <p className="txt-danger">Erro ao carregar heatmap: {erro}</p>
         <button
           onClick={() => setRefreshKey((k) => k + 1)}
-          className="mt-4 rounded-2xl border border-red-700 bg-red-900/40 px-4 py-2 text-sm font-semibold text-red-200 transition hover:bg-red-900/60"
+          className="mt-4 rounded-2xl border box-erro border px-4 py-2 text-sm font-semibold txt-danger transition hover:brightness-95"
         >
           Tentar novamente
         </button>
@@ -309,7 +318,7 @@ export default function HeatmapPedagogico({ bimestre, turmaId, escolaId }: Props
                   }
                 >
                   <span className="inline-flex items-center gap-1.5">
-                    <span className={aluno.emAtencao ? "text-red-400" : undefined}>
+                    <span className={aluno.emAtencao ? "txt-danger" : undefined}>
                       {mostrarNomes
                         ? aluno.nome
                         : `N ${String(aluno.numeroChamada).padStart(2, "0")}`}
@@ -317,7 +326,7 @@ export default function HeatmapPedagogico({ bimestre, turmaId, escolaId }: Props
                     {aluno.preReprovado && (
                       <span
                         title="Pré-Reprovado: 3 ou mais disciplinas em risco pela média acumulada do ano"
-                        className="shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide"
+                        className="shrink-0 rounded-full px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-wide"
                         style={{ background: "var(--status-danger-solid)", color: "#FFFFFF" }}
                       >
                         PR
@@ -330,12 +339,14 @@ export default function HeatmapPedagogico({ bimestre, turmaId, escolaId }: Props
                     key={d.disciplinaId}
                     className="border p-2 text-center"
                     style={{ borderColor: "var(--border-subtle)" }}
-                    title={d.disciplinaNome}
+                    title={`${d.disciplinaNome} · ${faixaNota(d.nota).nome}`}
                   >
                     <div
                       className="rounded-xl px-2 py-1.5 font-black"
                       style={getStyleNota(d.nota)}
+                      aria-label={`${d.disciplinaNome}: ${d.nota ?? "sem nota"} (${faixaNota(d.nota).nome})`}
                     >
+                      {faixaNota(d.nota).simbolo && <span aria-hidden className="mr-1 text-[0.7em] font-normal">{faixaNota(d.nota).simbolo}</span>}
                       {d.nota ?? "-"}
                     </div>
                   </td>
@@ -347,7 +358,9 @@ export default function HeatmapPedagogico({ bimestre, turmaId, escolaId }: Props
                   <div
                     className="rounded-xl px-2 py-1.5 text-base font-black"
                     style={getStyleNota(aluno.media)}
+                    aria-label={`Média ${aluno.media !== null ? aluno.media.toFixed(1) : "sem nota"} (${faixaNota(aluno.media).nome})`}
                   >
+                    {faixaNota(aluno.media).simbolo && <span aria-hidden className="mr-1 text-[0.7em] font-normal">{faixaNota(aluno.media).simbolo}</span>}
                     {aluno.media !== null ? aluno.media.toFixed(1) : "-"}
                   </div>
                 </td>
@@ -358,10 +371,10 @@ export default function HeatmapPedagogico({ bimestre, turmaId, escolaId }: Props
       </div>
 
       <div className="relative z-10 mt-6 flex flex-wrap gap-3">
-        <Legenda cor="bg-red-500" texto="Abaixo de 5,0 · Abaixo do Básico" />
-        <Legenda cor="bg-yellow-500" texto="5,0–6,9 · Básico" />
-        <Legenda cor="bg-green-500" texto="7,0–7,9 · Adequado" />
-        <Legenda cor="bg-blue-500" texto="8,0–10 · Avançado" />
+        <Legenda cor="bg-red-500" simbolo="▼" texto="Abaixo de 5,0 · Abaixo do Básico" />
+        <Legenda cor="bg-yellow-500" simbolo="●" texto="5,0–6,9 · Básico" />
+        <Legenda cor="bg-green-500" simbolo="▲" texto="7,0–7,9 · Adequado" />
+        <Legenda cor="bg-blue-500" simbolo="★" texto="8,0–10 · Avançado" />
       </div>
 
       <div
@@ -395,7 +408,7 @@ export default function HeatmapPedagogico({ bimestre, turmaId, escolaId }: Props
   );
 }
 
-function Legenda({ cor, texto }: { cor: string; texto: string }) {
+function Legenda({ cor, simbolo, texto }: { cor: string; simbolo: string; texto: string }) {
   return (
     <div
       className="flex items-center gap-2 rounded-2xl border px-4 py-2 shadow-lg"
@@ -405,6 +418,7 @@ function Legenda({ cor, texto }: { cor: string; texto: string }) {
       }}
     >
       <div className={`h-4 w-4 rounded ${cor}`} />
+      <span aria-hidden className="text-sm" style={{ color: "var(--text-primary)" }}>{simbolo}</span>
       <span className="text-sm font-bold" style={{ color: "var(--text-secondary)" }}>
         {texto}
       </span>

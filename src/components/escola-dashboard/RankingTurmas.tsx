@@ -17,15 +17,15 @@ type Props = {
 };
 
 function getMediaColor(media: number): string {
-  if (media >= 7) return "var(--status-success-bg)";
-  if (media >= 5) return "#E8860C";
-  return "var(--status-danger-bg)";
+  if (media >= 7) return "var(--c-success)";
+  if (media >= 5) return "var(--c-orange)";
+  return "var(--c-danger)";
 }
 
 function getBarColor(media: number): string {
-  if (media >= 7) return "var(--status-success-bg)";
+  if (media >= 7) return "var(--c-success)";
   if (media >= 5) return "var(--status-warning-bg)";
-  return "var(--status-danger-bg)";
+  return "var(--c-danger)";
 }
 
 function MediaBar({ media }: { media: number }) {
@@ -54,9 +54,9 @@ function MediaBar({ media }: { media: number }) {
 }
 
 const medalColors = [
-  { bg: "var(--status-warning-tint)", color: "#7A5800", border: "#F2B705" },
+  { bg: "var(--status-warning-tint)", color: "var(--status-warning-text)", border: "#F2B705" },
   { bg: "var(--bg-app)", color: "var(--text-secondary)", border: "var(--border-subtle)" },
-  { bg: "var(--status-danger-tint)", color: "#BF360C", border: "#FF7043" },
+  { bg: "var(--status-danger-tint)", color: "var(--c-orange)", border: "#FF7043" },
 ];
 
 export default function RankingTurmas({ ranking, basePath }: Props) {

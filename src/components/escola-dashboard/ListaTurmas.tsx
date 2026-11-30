@@ -13,15 +13,15 @@ type Props = {
 };
 
 function getMediaColor(media: number): string {
-  if (media >= 7) return "var(--status-success-bg)";
-  if (media >= 5) return "#E8860C";
-  return "var(--status-danger-bg)";
+  if (media >= 7) return "var(--c-success)";
+  if (media >= 5) return "var(--c-orange)";
+  return "var(--c-danger)";
 }
 
 function getBarColor(media: number): string {
-  if (media >= 7) return "var(--status-success-bg)";
+  if (media >= 7) return "var(--c-success)";
   if (media >= 5) return "var(--status-warning-bg)";
-  return "var(--status-danger-bg)";
+  return "var(--c-danger)";
 }
 
 function StatusBar({ media }: { media: number }) {

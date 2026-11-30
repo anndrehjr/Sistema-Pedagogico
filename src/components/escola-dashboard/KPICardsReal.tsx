@@ -93,7 +93,7 @@ export default function KPICardsReal({
       valor: mediaGeral.toFixed(1),
       subtitulo: "Média dos alunos ativos",
       Icone: Target,
-      iconColor: "#7A5800",
+      iconColor: "var(--status-warning-text)",
       iconBg: "var(--status-warning-tint)",
       valueColor: "var(--text-primary)",
       descricao: "Média aritmética de todas as notas lançadas para alunos ativos no recorte selecionado (turma/bimestre/ano). Não é o critério que define aluno crítico — isso depende da quantidade de disciplinas em risco por aluno.",
@@ -105,7 +105,7 @@ export default function KPICardsReal({
       Icone: AlertTriangle,
       iconColor: "#FFFFFF",
       iconBg: "var(--status-danger-bg)",
-      valueColor: "var(--status-danger-bg)",
+      valueColor: "var(--c-danger)",
       descricao: "Alunos com 3 ou mais disciplinas em risco (média abaixo de 5, ou soma insuficiente no fechamento do 4º bimestre). É esse aluno que vai a conselho de classe.",
     },
     {
@@ -115,7 +115,7 @@ export default function KPICardsReal({
       Icone: GraduationCap,
       iconColor: "#FFFFFF",
       iconBg: "var(--status-success-bg)",
-      valueColor: "var(--status-success-bg)",
+      valueColor: "var(--c-success)",
       descricao: "Percentual de alunos com média igual ou acima de 7,0 (nível adequado ou avançado), sobre o total de alunos com nota lançada no recorte.",
     },
     {
@@ -133,9 +133,9 @@ export default function KPICardsReal({
       valor: alunosAtencao,
       subtitulo: "Alunos sinalizados",
       Icone: AlertCircle,
-      iconColor: "#7A5800",
+      iconColor: "var(--status-warning-text)",
       iconBg: "var(--status-warning-tint)",
-      valueColor: "#7A5800",
+      valueColor: "var(--status-warning-text)",
       descricao: "Alunos com 1 ou 2 disciplinas em risco — abaixo do limite de 3 que caracteriza situação crítica, mas que já merecem acompanhamento.",
     },
   ];
@@ -193,7 +193,7 @@ export default function KPICardsReal({
             </div>
 
             <h2
-              className="mt-4 truncate text-2xl tracking-tight"
+              className="mt-4 truncate text-3xl tracking-tight 2xl:text-4xl"
               style={{ color: card.valueColor, fontWeight: 600 }}
             >
               {card.valor}
@@ -224,7 +224,7 @@ export default function KPICardsReal({
                   className="flex items-center justify-center shrink-0 p-2"
                   style={{ background: "var(--status-success-tint)", borderRadius: "var(--radius-sm)" }}
                 >
-                  <TrendingUp className="h-4 w-4" style={{ color: "var(--status-success-bg)" }} />
+                  <TrendingUp className="h-4 w-4" style={{ color: "var(--c-success)" }} />
                 </div>
               </div>
 
@@ -233,7 +233,7 @@ export default function KPICardsReal({
                   <Link
                     href={`/dashboard/aluno/${melhorAluno.id}`}
                     className="mt-4 block truncate text-lg hover:underline"
-                    style={{ color: "var(--status-success-bg)", fontWeight: 600 }}
+                    style={{ color: "var(--c-success)", fontWeight: 600 }}
                   >
                     {rotulo(melhorAluno, mostrarNomes)}
                   </Link>
@@ -265,7 +265,7 @@ export default function KPICardsReal({
                   className="flex items-center justify-center shrink-0 p-2"
                   style={{ background: "var(--status-danger-tint)", borderRadius: "var(--radius-sm)" }}
                 >
-                  <TrendingDown className="h-4 w-4" style={{ color: "var(--status-danger-bg)" }} />
+                  <TrendingDown className="h-4 w-4" style={{ color: "var(--c-danger)" }} />
                 </div>
               </div>
 
@@ -277,7 +277,7 @@ export default function KPICardsReal({
                         className="flex h-5 w-5 shrink-0 items-center justify-center text-xs font-semibold"
                         style={{
                           background: "var(--status-danger-tint)",
-                          color: "var(--status-danger-bg)",
+                          color: "var(--c-danger)",
                           borderRadius: "var(--radius-sm)",
                         }}
                       >
@@ -286,13 +286,13 @@ export default function KPICardsReal({
                       <Link
                         href={`/dashboard/aluno/${a.id}`}
                         className="min-w-0 flex-1 truncate text-sm hover:underline"
-                        style={{ color: "var(--status-danger-bg)", fontWeight: "var(--font-weight-medium)" }}
+                        style={{ color: "var(--c-danger)", fontWeight: "var(--font-weight-medium)" }}
                       >
                         {rotulo(a, mostrarNomes)}
                       </Link>
                       <span
                         className="shrink-0 text-sm"
-                        style={{ color: "var(--status-danger-bg)", fontWeight: 600 }}
+                        style={{ color: "var(--c-danger)", fontWeight: 600 }}
                       >
                         {a.media?.toFixed(1) ?? "-"}
                       </span>
@@ -324,12 +324,12 @@ export default function KPICardsReal({
                   className="flex items-center justify-center shrink-0 p-2"
                   style={{ background: "var(--status-success-tint)", borderRadius: "var(--radius-sm)" }}
                 >
-                  <TrendingUp className="h-4 w-4" style={{ color: "var(--status-success-bg)" }} />
+                  <TrendingUp className="h-4 w-4" style={{ color: "var(--c-success)" }} />
                 </div>
               </div>
               <h2
                 className="mt-4 truncate text-xl"
-                style={{ color: "var(--status-success-bg)", fontWeight: 600 }}
+                style={{ color: "var(--c-success)", fontWeight: 600 }}
               >
                 {melhorTurma}
               </h2>
@@ -354,12 +354,12 @@ export default function KPICardsReal({
                   className="flex items-center justify-center shrink-0 p-2"
                   style={{ background: "var(--status-danger-tint)", borderRadius: "var(--radius-sm)" }}
                 >
-                  <TrendingDown className="h-4 w-4" style={{ color: "var(--status-danger-bg)" }} />
+                  <TrendingDown className="h-4 w-4" style={{ color: "var(--c-danger)" }} />
                 </div>
               </div>
               <h2
                 className="mt-4 truncate text-xl"
-                style={{ color: "var(--status-danger-bg)", fontWeight: 600 }}
+                style={{ color: "var(--c-danger)", fontWeight: 600 }}
               >
                 {turmaAlerta}
               </h2>

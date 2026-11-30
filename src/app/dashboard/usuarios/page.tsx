@@ -163,7 +163,7 @@ function ConteudoUsuarios() {
             borderRadius: "var(--radius-sm)",
             border: "1px solid var(--status-danger-bg)",
             background: "var(--status-danger-tint)",
-            color: "var(--status-danger-bg)",
+            color: "var(--c-danger)",
           }}
         >
           {erro}
@@ -176,7 +176,7 @@ function ConteudoUsuarios() {
             borderRadius: "var(--radius-sm)",
             border: "1px solid var(--status-success-bg)",
             background: "var(--status-success-tint)",
-            color: "var(--status-success-bg)",
+            color: "var(--c-success)",
           }}
         >
           {mensagem}
@@ -303,7 +303,7 @@ function ConteudoUsuarios() {
                   <td className="px-4 py-3" style={{ color: "var(--text-secondary)" }}>{u.role}</td>
                   <td className="px-4 py-3">
                     {u.ativo ? (
-                      <span style={{ color: "var(--status-success-bg)" }}>Ativo</span>
+                      <span style={{ color: "var(--c-success)" }}>Ativo</span>
                     ) : (
                       <span style={{ color: "var(--text-secondary)" }}>Inativo</span>
                     )}
@@ -354,7 +354,7 @@ function ConteudoUsuarios() {
                           onClick={() => void handleAlterarStatus(u)}
                           disabled={alterandoId === u.id || u.id === usuario?.id}
                           className="text-xs font-medium transition disabled:opacity-40"
-                          style={{ color: u.ativo ? "var(--status-danger-bg)" : "var(--status-success-bg)" }}
+                          style={{ color: u.ativo ? "var(--c-danger)" : "var(--status-success-bg)" }}
                         >
                           {alterandoId === u.id ? "Salvando..." : u.ativo ? "Desativar" : "Ativar"}
                         </button>

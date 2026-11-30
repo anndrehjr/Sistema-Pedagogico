@@ -92,7 +92,7 @@ export default function TabsDashboard({
                   background: isAtiva
                     ? isComparativo
                       ? "var(--bg-sidebar-active)"
-                      : "var(--brand-primary)"
+                      : "var(--brand-primary-solid)"
                     : "transparent",
                   color: isAtiva
                     ? isComparativo

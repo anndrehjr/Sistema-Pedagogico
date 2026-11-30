@@ -11,7 +11,7 @@ export default function AlertasTextoList({ alertas }: Props) {
       style={{ background: "var(--bg-card)", borderColor: "var(--border-subtle)", boxShadow: "var(--shadow-card)" }}
     >
       <div className="mb-4 flex items-center gap-3">
-        <AlertCircle className="h-5 w-5 shrink-0" style={{ color: "var(--brand-primary)" }} />
+        <AlertCircle className="h-5 w-5 shrink-0" style={{ color: "var(--text-link)" }} />
         <div>
           <h2 className="text-xl font-bold" style={{ color: "var(--text-primary)" }}>
             Observacoes Automaticas
@@ -30,7 +30,7 @@ export default function AlertasTextoList({ alertas }: Props) {
           >
             <span
               className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold"
-              style={{ background: "var(--bg-sidebar-active)", color: "var(--brand-primary)" }}
+              style={{ background: "var(--bg-sidebar-active)", color: "var(--text-link)" }}
             >
               {i + 1}
             </span>

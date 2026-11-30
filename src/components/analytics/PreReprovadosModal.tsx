@@ -34,10 +34,10 @@ export default function PreReprovadosModal({ executivo }: Props) {
           {snapshots.map((s) => (
             <div key={s.bimestre} style={statBox}>
               <p className="text-xs" style={{ color: "var(--text-secondary)" }}>{s.label}</p>
-              <p className="mt-1 text-2xl font-black" style={{ color: s.temDados ? "var(--status-danger-bg)" : "var(--text-secondary)" }}>
+              <p className="mt-1 text-2xl font-black" style={{ color: s.temDados ? "var(--c-danger)" : "var(--text-secondary)" }}>
                 {s.temDados ? s.criticos : "—"}
               </p>
-              <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
+              <p className="mt-0.5 text-xs" style={{ color: "var(--text-secondary)" }}>
                 {s.temDados ? "alunos" : "sem dados ainda"}
               </p>
             </div>
@@ -49,17 +49,17 @@ export default function PreReprovadosModal({ executivo }: Props) {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div style={{ ...statBox, borderColor: "var(--status-danger-bg)" }}>
             <div className="flex items-center gap-2">
-              <ArrowUpRight className="h-4 w-4" style={{ color: "var(--status-danger-bg)" }} />
-              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--status-danger-bg)" }}>Entraram em pré-reprovação</p>
+              <ArrowUpRight className="h-4 w-4" style={{ color: "var(--c-danger)" }} />
+              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--c-danger)" }}>Entraram em pré-reprovação</p>
             </div>
-            <p className="mt-2 text-3xl font-black" style={{ color: "var(--status-danger-bg)" }}>{entraramNoCritico}</p>
+            <p className="mt-2 text-3xl font-black" style={{ color: "var(--c-danger)" }}>{entraramNoCritico}</p>
           </div>
           <div style={{ ...statBox, borderColor: "var(--status-success-bg)" }}>
             <div className="flex items-center gap-2">
-              <ArrowDownRight className="h-4 w-4" style={{ color: "var(--status-success-bg)" }} />
-              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--status-success-bg)" }}>Saíram da pré-reprovação</p>
+              <ArrowDownRight className="h-4 w-4" style={{ color: "var(--c-success)" }} />
+              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--c-success)" }}>Saíram da pré-reprovação</p>
             </div>
-            <p className="mt-2 text-3xl font-black" style={{ color: "var(--status-success-bg)" }}>{sairamDoCritico}</p>
+            <p className="mt-2 text-3xl font-black" style={{ color: "var(--c-success)" }}>{sairamDoCritico}</p>
           </div>
         </div>
       )}
@@ -84,8 +84,8 @@ export default function PreReprovadosModal({ executivo }: Props) {
             <p className="mt-1 text-2xl font-black">{alunosCriticosMedio}</p>
           </div>
           <div style={{ ...statBox, background: "var(--bg-sidebar-active)" }}>
-            <p className="text-xs" style={{ color: "var(--brand-primary)" }}>Total Geral</p>
-            <p className="mt-1 text-2xl font-black" style={{ color: "var(--brand-primary)" }}>{alunosCriticosGeral}</p>
+            <p className="text-xs" style={{ color: "var(--text-link)" }}>Total Geral</p>
+            <p className="mt-1 text-2xl font-black" style={{ color: "var(--text-link)" }}>{alunosCriticosGeral}</p>
           </div>
         </div>
       </div>

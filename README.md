@@ -89,6 +89,18 @@ As imagens abaixo foram geradas **a partir da demonstração**, portanto mostram
 
 A galeria completa está em [`docs/screenshots/`](docs/screenshots/).
 
+### Tema escuro e claro, pensado para TV
+
+O tema **escuro é o padrão**; o claro entra por escolha do usuário (botão de sol/lua no topo) e a preferência fica salva. A troca é uma revelação circular de cerca de 400 ms a partir do botão e é instantânea para quem prefere movimento reduzido. Os dois temas foram revisados para leitura à distância (TV 1920×1080): contraste mínimo AA verificado por auditoria automática em todas as telas, números maiores, e alertas e faixas de nota identificáveis por **texto ou símbolo**, não só pela cor (▼ abaixo do básico, ● básico, ▲ adequado, ★ avançado).
+
+| Escuro | Claro |
+|---|---|
+| ![Painel no tema escuro](docs/screenshots/23-painel-tema-escuro-tv.png) | ![Painel no tema claro](docs/screenshots/23-painel-tema-claro-tv.png) |
+| ![Alertas no tema escuro](docs/screenshots/24-alertas-tema-escuro-tv.png) | ![Alertas no tema claro](docs/screenshots/24-alertas-tema-claro-tv.png) |
+| ![Mapa de notas no tema escuro](docs/screenshots/25-mapa-de-notas-tema-escuro-tv.png) | ![Mapa de notas no tema claro](docs/screenshots/25-mapa-de-notas-tema-claro-tv.png) |
+
+*Capturas geradas a partir da demonstração (dados fictícios).*
+
 ## Tecnologias
 
 Somente o que o projeto realmente usa (versões do `package.json`):

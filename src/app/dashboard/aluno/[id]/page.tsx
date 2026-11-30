@@ -16,17 +16,17 @@ type PageProps = {
 };
 
 function getNivel(media: number) {
-  if (media < 5) return { label: "Abaixo do Básico", statusColor: "var(--status-danger-bg)", bg: "var(--status-danger-tint)" };
-  if (media < 7) return { label: "Básico", statusColor: "#E8860C", bg: "var(--status-warning-tint)" };
-  if (media < 8) return { label: "Adequado", statusColor: "var(--status-success-bg)", bg: "var(--status-success-tint)" };
+  if (media < 5) return { label: "Abaixo do Básico", statusColor: "var(--c-danger)", bg: "var(--status-danger-tint)" };
+  if (media < 7) return { label: "Básico", statusColor: "var(--c-orange)", bg: "var(--status-warning-tint)" };
+  if (media < 8) return { label: "Adequado", statusColor: "var(--c-success)", bg: "var(--status-success-tint)" };
   return { label: "Avançado", statusColor: "var(--brand-primary)", bg: "var(--bg-sidebar-active)" };
 }
 
 function getNotaColor(nota: number | null): string {
   if (nota === null) return "var(--text-secondary)";
-  if (nota < 5) return "var(--status-danger-bg)";
-  if (nota < 7) return "#E8860C";
-  if (nota < 8) return "var(--status-success-bg)";
+  if (nota < 5) return "var(--c-danger)";
+  if (nota < 7) return "var(--c-orange)";
+  if (nota < 8) return "var(--c-success)";
   return "var(--brand-primary)";
 }
 
@@ -96,7 +96,7 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
   if (!alunoRaw) {
     return (
       <main className="min-h-screen p-8">
-        <p style={{ color: "var(--status-danger-bg)" }}>Aluno não encontrado.</p>
+        <p style={{ color: "var(--c-danger)" }}>Aluno não encontrado.</p>
         <Link
           href="/dashboard"
           className="mt-4 inline-flex items-center gap-2 text-sm"
@@ -306,10 +306,10 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
                   style={{
                     color:
                       disciplinasAbaixo5 === 0
-                        ? "var(--status-success-bg)"
+                        ? "var(--c-success)"
                         : disciplinasAbaixo5 < 3
-                        ? "#E8860C"
-                        : "var(--status-danger-bg)",
+                        ? "var(--c-orange)"
+                        : "var(--c-danger)",
                     fontWeight: 600,
                   }}
                 >
@@ -318,7 +318,7 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
                 <p className="text-xs font-medium" style={{ color: "var(--text-secondary)" }}>
                   {disciplinasAbaixo5 === 1 ? "disciplina" : "disciplinas"} em risco
                 </p>
-                <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-secondary)", opacity: 0.7 }}>
+                <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
                   pela média acumulada · 3+ é Pré-Reprovado
                 </p>
               </div>
@@ -339,14 +339,14 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
                 {alertaStatus === "critico" ? (
                   <AlertTriangle
                     className="h-5 w-5"
-                    style={{ color: "var(--status-danger-bg)" }}
+                    style={{ color: "var(--c-danger)" }}
                   />
                 ) : alertaStatus === "atencao" ? (
-                  <AlertTriangle className="h-5 w-5" style={{ color: "#E8860C" }} />
+                  <AlertTriangle className="h-5 w-5" style={{ color: "var(--c-orange)" }} />
                 ) : (
                   <CheckCircle
                     className="h-5 w-5"
-                    style={{ color: "var(--status-success-bg)" }}
+                    style={{ color: "var(--c-success)" }}
                   />
                 )}
                 <div>
@@ -355,10 +355,10 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
                     style={{
                       color:
                         alertaStatus === "critico"
-                          ? "var(--status-danger-bg)"
+                          ? "var(--c-danger)"
                           : alertaStatus === "atencao"
-                          ? "#E8860C"
-                          : "var(--status-success-bg)",
+                          ? "var(--c-orange)"
+                          : "var(--c-success)",
                     }}
                   >
                     {alertaStatus === "critico"
@@ -531,7 +531,7 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
                           style={{
                             background: "var(--status-success-tint)",
                             borderRadius: "var(--radius-pill)",
-                            color: "var(--status-success-bg)",
+                            color: "var(--c-success)",
                           }}
                         >
                           <TrendingUp className="h-3 w-3" />
@@ -543,7 +543,7 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
                           style={{
                             background: "var(--status-danger-tint)",
                             borderRadius: "var(--radius-pill)",
-                            color: "var(--status-danger-bg)",
+                            color: "var(--c-danger)",
                           }}
                         >
                           <TrendingDown className="h-3 w-3" />
@@ -572,10 +572,10 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
           {/* Legend */}
           <div className="mt-6 flex flex-wrap gap-2">
             {[
-              { color: "var(--status-danger-bg)", bg: "var(--status-danger-tint)", texto: "0–4 · Abaixo do Básico" },
-              { color: "#E8860C", bg: "var(--status-warning-tint)", texto: "5–6 · Básico" },
-              { color: "var(--status-success-bg)", bg: "var(--status-success-tint)", texto: "7–8 · Adequado" },
-              { color: "var(--brand-primary)", bg: "var(--bg-sidebar-active)", texto: "8–10 · Avançado" },
+              { color: "var(--c-danger)", bg: "var(--status-danger-tint)", texto: "0–4 · Abaixo do Básico" },
+              { color: "var(--c-orange)", bg: "var(--status-warning-tint)", texto: "5–6 · Básico" },
+              { color: "var(--c-success)", bg: "var(--status-success-tint)", texto: "7–8 · Adequado" },
+              { color: "var(--text-link)", bg: "var(--bg-sidebar-active)", texto: "8–10 · Avançado" },
             ].map(({ color, texto }) => (
               <div
                 key={texto}
@@ -603,7 +603,7 @@ export default async function AlunoPage({ params, searchParams }: PageProps) {
                 background: "var(--bg-card)",
               }}
             >
-              <TrendingUp className="h-3 w-3" style={{ color: "var(--status-success-bg)" }} />
+              <TrendingUp className="h-3 w-3" style={{ color: "var(--c-success)" }} />
               <span className="text-xs font-medium" style={{ color: "var(--text-primary)" }}>
                 Tendência: variação entre os dois últimos bimestres com nota
               </span>

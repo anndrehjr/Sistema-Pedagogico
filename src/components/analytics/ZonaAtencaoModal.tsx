@@ -33,7 +33,7 @@ export default function ZonaAtencaoModal({ executivo }: Props) {
               <p className="mt-1 text-2xl font-black" style={{ color: s.temDados ? "var(--status-warning-bg)" : "var(--text-secondary)" }}>
                 {s.temDados ? s.atencao : "—"}
               </p>
-              <p className="mt-0.5 text-[11px]" style={{ color: "var(--text-secondary)" }}>
+              <p className="mt-0.5 text-xs" style={{ color: "var(--text-secondary)" }}>
                 {s.temDados ? "alunos" : "sem dados ainda"}
               </p>
             </div>
@@ -45,20 +45,20 @@ export default function ZonaAtencaoModal({ executivo }: Props) {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <div style={{ ...statBox, borderColor: "var(--status-danger-bg)" }}>
             <div className="flex items-center gap-2">
-              <ArrowUpRight className="h-4 w-4" style={{ color: "var(--status-danger-bg)" }} />
-              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--status-danger-bg)" }}>Entraram na zona de atenção</p>
+              <ArrowUpRight className="h-4 w-4" style={{ color: "var(--c-danger)" }} />
+              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--c-danger)" }}>Entraram na zona de atenção</p>
             </div>
-            <p className="mt-2 text-3xl font-black" style={{ color: "var(--status-danger-bg)" }}>{entraramNaAtencao}</p>
+            <p className="mt-2 text-3xl font-black" style={{ color: "var(--c-danger)" }}>{entraramNaAtencao}</p>
             {percentualPiora !== null && (
               <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>{percentualPiora}% em relação ao bimestre anterior</p>
             )}
           </div>
           <div style={{ ...statBox, borderColor: "var(--status-success-bg)" }}>
             <div className="flex items-center gap-2">
-              <ArrowDownRight className="h-4 w-4" style={{ color: "var(--status-success-bg)" }} />
-              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--status-success-bg)" }}>Saíram da zona de atenção</p>
+              <ArrowDownRight className="h-4 w-4" style={{ color: "var(--c-success)" }} />
+              <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--c-success)" }}>Saíram da zona de atenção</p>
             </div>
-            <p className="mt-2 text-3xl font-black" style={{ color: "var(--status-success-bg)" }}>{sairamDaAtencao}</p>
+            <p className="mt-2 text-3xl font-black" style={{ color: "var(--c-success)" }}>{sairamDaAtencao}</p>
             {percentualMelhoria !== null && (
               <p className="mt-1 text-xs" style={{ color: "var(--text-secondary)" }}>{percentualMelhoria}% de melhoria em relação ao bimestre anterior</p>
             )}

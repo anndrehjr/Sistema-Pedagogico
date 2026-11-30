@@ -88,7 +88,7 @@ export default async function DashboardConteudo({ usuario, escolaId, searchParam
     return (
       <main className="min-h-screen p-8 flex items-center justify-center" style={{ background: "var(--bg-app)" }}>
         <div className="text-center">
-          <h1 className="text-2xl font-semibold" style={{ color: "var(--brand-accent-red)" }}>Escola não encontrada</h1>
+          <h1 className="text-2xl font-semibold" style={{ color: "var(--c-danger)" }}>Escola não encontrada</h1>
         </div>
       </main>
     );
@@ -236,7 +236,7 @@ export default async function DashboardConteudo({ usuario, escolaId, searchParam
       />
 
       {semDados && (
-        <div className="mt-6 p-4 text-sm" style={{ border: "1px solid var(--status-warning-bg)", background: "var(--status-warning-tint)", color: "#7A5800", borderRadius: "var(--radius-sm)" }}>
+        <div className="mt-6 p-4 text-sm" style={{ border: "1px solid var(--status-warning-bg)", background: "var(--status-warning-tint)", color: "var(--status-warning-text)", borderRadius: "var(--radius-sm)" }}>
           Nenhuma nota encontrada para o <strong>{bimestreAlvo}º bimestre</strong>
           {turmaId && " nesta turma"}. Selecione outro bimestre ou importe os dados.
         </div>

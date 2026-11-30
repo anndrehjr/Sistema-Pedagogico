@@ -28,7 +28,7 @@ export default function RankingTurmasModal({ rankingTurmas }: Props) {
                 <td className="p-2.5 font-medium">{t.nome}</td>
                 <td
                   className="p-2.5 text-right font-semibold"
-                  style={{ color: (t.media ?? 0) < 5 ? "var(--status-danger-bg)" : (t.media ?? 0) < 7 ? "var(--status-warning-bg)" : "var(--status-success-bg)" }}
+                  style={{ color: (t.media ?? 0) < 5 ? "var(--c-danger)" : (t.media ?? 0) < 7 ? "var(--status-warning-bg)" : "var(--status-success-bg)" }}
                 >
                   {t.media?.toFixed(1) ?? "—"}
                 </td>
@@ -38,7 +38,7 @@ export default function RankingTurmasModal({ rankingTurmas }: Props) {
                 <td className="p-2.5 text-right" style={{ color: "var(--text-secondary)" }}>{t.totalAlunosOuNotas}</td>
                 <td
                   className="p-2.5 text-right"
-                  style={{ color: t.evolucao === null ? "var(--text-secondary)" : t.evolucao > 0 ? "var(--status-success-bg)" : t.evolucao < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}
+                  style={{ color: t.evolucao === null ? "var(--text-secondary)" : t.evolucao > 0 ? "var(--c-success)" : t.evolucao < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}
                 >
                   {t.evolucao === null ? "—" : `${t.evolucao > 0 ? "+" : ""}${t.evolucao.toFixed(1)}`}
                 </td>

@@ -57,7 +57,7 @@ export default function MediaGeralModal({ executivo }: Props) {
           <p className="text-xs" style={{ color: "var(--text-secondary)" }}>Vs. bimestre anterior</p>
           <p
             className="mt-1 flex items-center gap-1 text-2xl font-black"
-            style={{ color: delta === null ? "var(--text-secondary)" : delta > 0 ? "var(--status-success-bg)" : delta < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}
+            style={{ color: delta === null ? "var(--text-secondary)" : delta > 0 ? "var(--c-success)" : delta < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}
           >
             {delta === null ? "—" : (
               <>
@@ -105,7 +105,7 @@ export default function MediaGeralModal({ executivo }: Props) {
                 <tr key={s.bimestre} style={{ borderTop: "1px solid var(--border-subtle)" }}>
                   <td className="p-2.5 font-medium">{s.label}</td>
                   <td className="p-2.5 text-right">{s.media !== null ? s.media.toFixed(1) : "—"}</td>
-                  <td className="p-2.5 text-right" style={{ color: d === null ? "var(--text-secondary)" : d > 0 ? "var(--status-success-bg)" : d < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}>
+                  <td className="p-2.5 text-right" style={{ color: d === null ? "var(--text-secondary)" : d > 0 ? "var(--c-success)" : d < 0 ? "var(--status-danger-bg)" : "var(--text-secondary)" }}>
                     {d === null ? "—" : `${d > 0 ? "+" : ""}${d.toFixed(1)}`}
                   </td>
                 </tr>
@@ -116,7 +116,7 @@ export default function MediaGeralModal({ executivo }: Props) {
       </div>
 
       <div style={{ ...statBox, background: "var(--bg-sidebar-active)" }}>
-        <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--brand-primary)" }}>Explicação automática</p>
+        <p className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--text-link)" }}>Explicação automática</p>
         <p className="mt-1.5 text-sm" style={{ color: "var(--text-primary)" }}>{explicacao()}</p>
         {projecao !== null && (
           <p className="mt-2 text-sm" style={{ color: "var(--text-secondary)" }}>

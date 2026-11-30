@@ -30,10 +30,10 @@ type ModalAberto =
   | null;
 
 function corMedia(m: number) {
-  if (m < 5) return "#ef4444";
-  if (m < 7) return "#eab308";
-  if (m < 8) return "#22c55e";
-  return "#3b82f6";
+  if (m < 5) return "var(--c-danger)";
+  if (m < 7) return "var(--c-warn)";
+  if (m < 8) return "var(--c-success)";
+  return "var(--c-info)";
 }
 
 function nivel(m: number) {
@@ -90,7 +90,7 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
       ? Number((snapshotAtual.media - snapshotAnterior.media).toFixed(1))
       : null;
   const deltaLabel = deltaMedia !== null ? (deltaMedia >= 0 ? "+" + deltaMedia.toFixed(1) : deltaMedia.toFixed(1)) + " vs bim anterior" : `${snapshotAtual.bimestre}º bimestre`;
-  const deltaCor = deltaMedia !== null && deltaMedia < 0 ? "#ef4444" : "#22c55e";
+  const deltaCor = deltaMedia !== null && deltaMedia < 0 ? "var(--c-danger)" : "var(--c-success)";
 
   const disciplinasTodas = [...executivo.rankingDisciplinasFundamental, ...executivo.rankingDisciplinasMedio];
   const melhorDisciplina = [...disciplinasTodas].sort((a, b) => (b.media ?? 0) - (a.media ?? 0))[0];
@@ -119,7 +119,7 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
         <CardClicavel onClick={() => setModalAberto("totalAlunos")}>
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>Total de Alunos</p>
-            <Users className="h-5 w-5" style={{ color: "var(--brand-primary)" }} />
+            <Users className="h-5 w-5" style={{ color: "var(--text-link)" }} />
           </div>
           <p className="text-4xl font-black" style={{ color: "var(--text-primary)" }}>{totalAlunos}</p>
           <p className="mt-1 text-xs font-medium" style={{ color: "var(--text-secondary)" }}>alunos ativos</p>
@@ -132,9 +132,9 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
               Alunos Pré-Reprovados
               <InfoTooltip align="start" texto="Alunos com 3 ou mais disciplinas em risco (média abaixo de 5). Separado por nível de ensino, com o total geral da escola. Clique para ver a evolução." />
             </p>
-            <AlertTriangle className="h-5 w-5" style={{ color: executivo.alunosCriticosGeral > 0 ? "#ef4444" : "#22c55e" }} />
+            <AlertTriangle className="h-5 w-5" style={{ color: executivo.alunosCriticosGeral > 0 ? "var(--c-danger)" : "var(--c-success)" }} />
           </div>
-          <p className="text-4xl font-black" style={{ color: executivo.alunosCriticosGeral > 0 ? "#ef4444" : "#22c55e" }}>{executivo.alunosCriticosGeral}</p>
+          <p className="text-4xl font-black" style={{ color: executivo.alunosCriticosGeral > 0 ? "var(--c-danger)" : "var(--c-success)" }}>{executivo.alunosCriticosGeral}</p>
           <p className="mt-1 text-xs font-medium" style={{ color: "var(--text-secondary)" }}>Total geral · 3+ disciplinas em risco</p>
           <div className="mt-3 flex items-center justify-between pt-3 text-xs" style={sep}>
             <span style={{ color: "var(--text-secondary)" }}>Fundamental: <strong style={{ color: "var(--text-primary)" }}>{executivo.alunosCriticosFundamental}</strong></span>
@@ -148,9 +148,9 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
               Zona de Atenção
               <InfoTooltip align="start" texto="Alunos com 1 ou 2 disciplinas em risco. Clique para ver a evolução histórica e quem entrou/saiu desde o bimestre anterior." />
             </p>
-            <TrendingDown className="h-5 w-5" style={{ color: "#eab308" }} />
+            <TrendingDown className="h-5 w-5" style={{ color: "var(--c-warn)" }} />
           </div>
-          <p className="text-4xl font-black" style={{ color: "#eab308" }}>{executivo.alunosAtencaoGeral}</p>
+          <p className="text-4xl font-black" style={{ color: "var(--c-warn)" }}>{executivo.alunosAtencaoGeral}</p>
           <p className="mt-1 text-xs font-medium" style={{ color: "var(--text-secondary)" }}>1-2 disciplinas em risco</p>
           <p className="mt-3 text-xs pt-3" style={{ color: "var(--text-secondary)", ...sep }}>
             {executivo.alunosAtencaoGeral === 0 ? "sem alunos sinalizados" : `${((executivo.alunosAtencaoGeral / Math.max(totalAlunos, 1)) * 100).toFixed(0)}% da escola`}
@@ -160,9 +160,9 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
         <CardClicavel onClick={() => setModalAberto("melhorDisciplina")}>
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>Melhor Disciplina</p>
-            <Award className="h-5 w-5" style={{ color: "#22c55e" }} />
+            <Award className="h-5 w-5" style={{ color: "var(--c-success)" }} />
           </div>
-          <p className="text-lg font-black leading-tight" style={{ color: "#22c55e" }}>{melhorDisciplina?.nome ?? "—"}</p>
+          <p className="text-lg font-black leading-tight" style={{ color: "var(--c-success)" }}>{melhorDisciplina?.nome ?? "—"}</p>
           <p className="mt-1 text-xs font-medium" style={{ color: "var(--text-secondary)" }}>média {melhorDisciplina?.media?.toFixed(1) ?? "—"}</p>
           <p className="mt-3 text-xs pt-3" style={{ color: "var(--text-secondary)", ...sep }}>Ver top 5 por nível de ensino</p>
         </CardClicavel>
@@ -170,9 +170,9 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
         <CardClicavel onClick={() => setModalAberto("piorDisciplina")}>
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>Disciplina Crítica</p>
-            <BookOpen className="h-5 w-5" style={{ color: "#ef4444" }} />
+            <BookOpen className="h-5 w-5" style={{ color: "var(--c-danger)" }} />
           </div>
-          <p className="text-lg font-black leading-tight" style={{ color: "#ef4444" }}>{piorDisciplina?.nome ?? "—"}</p>
+          <p className="text-lg font-black leading-tight" style={{ color: "var(--c-danger)" }}>{piorDisciplina?.nome ?? "—"}</p>
           <p className="mt-1 text-xs font-medium" style={{ color: "var(--text-secondary)" }}>média {piorDisciplina?.media?.toFixed(1) ?? "—"}</p>
           <p className="mt-3 text-xs pt-3" style={{ color: "var(--text-secondary)", ...sep }}>Ver as 5 mais críticas por nível</p>
         </CardClicavel>
@@ -180,9 +180,9 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
         <CardClicavel onClick={() => setModalAberto("melhorTurma")}>
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>Melhor Turma</p>
-            <Award className="h-5 w-5" style={{ color: "#22c55e" }} />
+            <Award className="h-5 w-5" style={{ color: "var(--c-success)" }} />
           </div>
-          <p className="text-xl font-black leading-tight" style={{ color: "#22c55e" }}>{melhorTurma?.nome ?? "—"}</p>
+          <p className="text-xl font-black leading-tight" style={{ color: "var(--c-success)" }}>{melhorTurma?.nome ?? "—"}</p>
           <p className="mt-1 text-xs font-medium" style={{ color: "var(--text-secondary)" }}>média {melhorTurma?.media?.toFixed(1) ?? "—"}</p>
           <p className="mt-3 text-xs pt-3" style={{ color: "var(--text-secondary)", ...sep }}>Ver ranking completo de turmas</p>
         </CardClicavel>
@@ -190,11 +190,11 @@ export default function ResumoCards({ executivo, totalAlunos }: Props) {
         <CardClicavel onClick={() => setModalAberto("evolucaoTurmas")}>
           <div className="flex items-center justify-between mb-3">
             <p className="text-xs font-semibold uppercase tracking-widest" style={{ color: "var(--text-secondary)" }}>Turma Mais Evoluiu</p>
-            <TrendingUp className="h-5 w-5" style={{ color: "#3b82f6" }} />
+            <TrendingUp className="h-5 w-5" style={{ color: "var(--c-info)" }} />
           </div>
-          <p className="text-xl font-black leading-tight" style={{ color: "#3b82f6" }}>{turmaMaisEvoluiu?.nome ?? "—"}</p>
+          <p className="text-xl font-black leading-tight" style={{ color: "var(--c-info)" }}>{turmaMaisEvoluiu?.nome ?? "—"}</p>
           {turmaMaisEvoluiu?.evolucao != null && (
-            <p className="mt-1 text-xs font-medium" style={{ color: "#3b82f6" }}>
+            <p className="mt-1 text-xs font-medium" style={{ color: "var(--c-info)" }}>
               {turmaMaisEvoluiu.evolucao >= 0 ? "+" : ""}{turmaMaisEvoluiu.evolucao.toFixed(1)} pontos no ano
             </p>
           )}

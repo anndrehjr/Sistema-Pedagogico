@@ -37,7 +37,7 @@ export function UserMenu() {
   }
 
   return (
-    <div className="flex items-center gap-0.5 text-xs" style={{ color: "var(--text-secondary)" }}>
+    <div className="flex min-w-0 max-w-[calc(100vw-4.5rem)] items-center gap-0.5 overflow-x-auto text-xs" style={{ color: "var(--text-secondary)" }}>
       <User className="h-3 w-3" style={{ color: "var(--text-secondary)" }} />
       <span className="ml-1 hidden font-medium sm:inline" style={{ color: "var(--text-primary)" }}>{usuario.nome}</span>
       <span className="hidden md:inline" style={{ color: "var(--text-secondary)" }}>· {NOME_PAPEL[usuario.role] ?? usuario.role}</span>

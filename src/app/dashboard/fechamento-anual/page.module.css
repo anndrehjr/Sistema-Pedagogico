@@ -1,0 +1,73 @@
+.printScope {
+  min-height: 100%;
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  :global(body) * {
+    visibility: hidden !important;
+  }
+
+  :global(.boletim-dialog),
+  :global(.boletim-dialog) * {
+    visibility: visible !important;
+  }
+
+  :global(.boletim-dialog) {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    box-shadow: none !important;
+  }
+
+  :global(.boletim-dialog)::backdrop {
+    display: none !important;
+  }
+
+  :global(.print-hide) {
+    display: none !important;
+  }
+
+  :global(.boletim-table) {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed !important;
+    font-size: 8pt !important;
+    color: #000 !important;
+  }
+
+  :global(.boletim-table thead) {
+    display: table-header-group !important;
+  }
+
+  :global(.boletim-table th),
+  :global(.boletim-table td) {
+    border: 1px solid #000 !important;
+    padding: 4px 5px !important;
+    color: #000 !important;
+    background: #fff !important;
+  }
+
+  :global(.boletim-table tr),
+  :global(.boletim-identificacao) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  :global(.boletim-conceito) {
+    font-weight: 800 !important;
+  }
+}

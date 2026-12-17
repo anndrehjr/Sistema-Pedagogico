@@ -74,6 +74,20 @@ Todos os módulos abaixo existem no código deste repositório e abrem na demons
 
 **Interface**: tema claro/escuro, layout responsivo para celular, animações leves, atalhos por perfil e mensagens de erro claras.
 
+## Novidades do sistema completo (dezembro de 2026)
+
+A versão oficial, em uso na escola, ganhou os recursos abaixo. Eles **ainda não fazem parte desta demonstração pública**; para ver funcionando, [fale comigo](#contato).
+
+- **5º conceito:** conceito final do ano por matéria, com visão de aprovação e reprovação por turma.
+- **Fechamento do ano letivo:** painel de fechamento, notas por turma e registro de retenção por decisão do conselho de classe.
+- **Recuperação final:** cálculo automático (média + prova) / 2 e relatório pronto para imprimir.
+- **Recuperação bimestral:** regra de nota mínima para substituir a nota do bimestre.
+- **Painel do professor:** acompanhamento por matéria e turma.
+- **Central de relatórios:** todos os relatórios em um lugar, com o PDF salvo já com nome útil.
+- **Ranking de alunos:** inclui o 5º conceito e lembra o bimestre escolhido.
+- **A virada:** comparação entre o início e o fim do ano, com acesso liberado caso a caso.
+- **Segurança:** Next.js 16.5 e dependências atualizadas.
+
 ## Capturas de tela
 
 As imagens abaixo foram geradas **a partir da demonstração**, portanto mostram apenas dados fictícios.
